@@ -58,6 +58,7 @@ extension UserNotification {
 		case "library-import-finished": return .libraryImportFinished(payload)
 		case "library-import-unsupported": return .libraryImportUnsupported(payload)
 		case "local-library-import-finished": return .localLibraryImportFinished(payload)
+		case "new-digest": return .newDigest(payload)
 		default: return nil
 		}
 	}

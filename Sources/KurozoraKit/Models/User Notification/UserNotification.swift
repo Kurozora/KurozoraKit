@@ -67,6 +67,9 @@ extension UserNotification {
 		/// A `local-library-import-finished` broadcast.
 		case localLibraryImportFinished(UserNotification.Payload)
 
+		/// A `new-digest` broadcast.
+		case newDigest(UserNotification.Payload)
+
 		/// A `notification.read` broadcast.
 		case read(ids: IDs, read: Bool)
 

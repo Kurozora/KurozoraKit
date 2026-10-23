@@ -19,6 +19,7 @@
 /// - `subscriptionStatus`: the notification has a `subscriptionStatus` type and thus has the subscription style.
 /// - `userTimedOut`: the notification has a `userTimedOut` type and thus has the moderation style.
 /// - `userTimeoutExpired`: the notification has a `userTimeoutExpired` type and thus has the moderation style.
+/// - `newDigest`: the notification has a `newDigest` type and thus has the digest style.
 /// - `other`: the notification has no specific type and thus has the default style.
 ///
 /// - Tag: UserNotificationType
@@ -45,7 +46,7 @@ public enum UserNotificationType: String, Codable, Sendable {
 	/// Indicates that the notification has a `newEpisodes` type and thus has the episode style.
 	case newEpisodes = "NewEpisodes"
 
-	/// Indicates that the notification has a `libraryImportFinished` type and thus thas the import style.
+	/// Indicates that the notification has a `libraryImportFinished` type and thus has the import style.
 	case libraryImportFinished = "LibraryImportFinished"
 
 	/// Indicates that the notification has a `subscriptionStatus` type and thus has the subscription style.
@@ -56,6 +57,9 @@ public enum UserNotificationType: String, Codable, Sendable {
 
 	/// Indicates that the notification has a `userTimeoutExpired` type and thus has the moderation style.
 	case userTimeoutExpired = "UserTimeoutExpired"
+
+	/// Indicates that the notification has a `newDigest` type and thus has the digest style.
+	case newDigest = "NewDigest"
 
 	/// Indicates that the notification has no specific type and thus has the default style.
 	case other
