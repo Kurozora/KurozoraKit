@@ -1701,6 +1701,17 @@ extension KurozoraKit {
 		UpdateEpisodeWatchStatusRequest(context: RequestContext(from: self), episodeIdentity: episodeIdentity)
 	}
 
+	/// Returns a request that updates the watch status of one or more episodes.
+	///
+	/// - Parameters:
+	///    - episodeIDs: The identifiers of the episodes to update.
+	///    - isWatched: Whether the episodes are watched.
+	///
+	/// - Returns: A configured ``UpdateEpisodesWatchStatusRequest`` ready to be executed.
+	public func updateWatchStatus(forEpisodes episodeIDs: [KurozoraItemID], isWatched: Bool) -> UpdateEpisodesWatchStatusRequest {
+		UpdateEpisodesWatchStatusRequest(context: RequestContext(from: self), episodeIDs: episodeIDs, isWatched: isWatched)
+	}
+
 	/// Returns a request that toggles the watch status of a season.
 	///
 	/// - Parameter seasonIdentity: The identity of the season.
@@ -1717,6 +1728,49 @@ extension KurozoraKit {
 	/// - Returns: A configured ``SeasonEpisodesRequest`` ready to be executed.
 	public func episodes(for seasonIdentity: SeasonIdentity) -> SeasonEpisodesRequest {
 		SeasonEpisodesRequest(context: RequestContext(from: self), seasonIdentity: seasonIdentity)
+	}
+}
+
+// MARK: - Episode Viewings
+extension KurozoraKit {
+	/// Returns a request that fetches the authenticated user's episode viewings.
+	///
+	/// - Parameter episodeIDs: The identifiers of the episodes whose viewings to fetch.
+	///
+	/// - Returns: A configured ``EpisodeViewingsRequest`` ready to be executed.
+	public func episodeViewings(for episodeIDs: [KurozoraItemID] = []) -> EpisodeViewingsRequest {
+		EpisodeViewingsRequest(context: RequestContext(from: self), episodeIDs: episodeIDs)
+	}
+
+	/// Returns a request that adds viewings to one or more episodes.
+	///
+	/// - Parameters:
+	///    - episodeIDs: The identifiers of the episodes to add viewings to.
+	///    - datePrecision: The precision of the viewings' date.
+	///
+	/// - Returns: A configured ``AddEpisodeViewingsRequest`` ready to be executed.
+	public func addEpisodeViewings(to episodeIDs: [KurozoraItemID], datePrecision: ViewingDatePrecision) -> AddEpisodeViewingsRequest {
+		AddEpisodeViewingsRequest(context: RequestContext(from: self), episodeIDs: episodeIDs, datePrecision: datePrecision)
+	}
+
+	/// Returns a request that changes the date of one or more episode viewings.
+	///
+	/// - Parameters:
+	///    - viewingIDs: The identifiers of the viewings to update.
+	///    - datePrecision: The precision of the viewings' date.
+	///
+	/// - Returns: A configured ``UpdateEpisodeViewingsRequest`` ready to be executed.
+	public func updateEpisodeViewings(_ viewingIDs: [KurozoraItemID], datePrecision: ViewingDatePrecision) -> UpdateEpisodeViewingsRequest {
+		UpdateEpisodeViewingsRequest(context: RequestContext(from: self), viewingIDs: viewingIDs, datePrecision: datePrecision)
+	}
+
+	/// Returns a request that removes one or more episode viewings.
+	///
+	/// - Parameter viewingIDs: The identifiers of the viewings to remove.
+	///
+	/// - Returns: A configured ``DeleteEpisodeViewingsRequest`` ready to be executed.
+	public func deleteEpisodeViewings(_ viewingIDs: [KurozoraItemID]) -> DeleteEpisodeViewingsRequest {
+		DeleteEpisodeViewingsRequest(context: RequestContext(from: self), viewingIDs: viewingIDs)
 	}
 }
 

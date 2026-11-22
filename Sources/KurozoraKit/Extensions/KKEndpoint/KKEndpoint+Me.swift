@@ -55,12 +55,32 @@ extension KKEndpoint.Me {
 		/// The endpoint to the authenticated user's up next episodes.
 		case upNext
 
+		/// The endpoint to update the watch status of the authenticated user's episodes.
+		case watched
+
+		/// The endpoint to get or add the authenticated user's episode viewings.
+		case viewings
+
+		/// The endpoint to update the authenticated user's episode viewings.
+		case updateViewings
+
+		/// The endpoint to delete the authenticated user's episode viewings.
+		case deleteViewings
+
 		// MARK: - Properties
 		/// The endpoint value of the Episodes API type.
 		var endpointValue: String {
 			switch self {
 			case .upNext:
 				return "me/episodes/up-next"
+			case .watched:
+				return "me/episodes/watched"
+			case .viewings:
+				return "me/episodes/viewings"
+			case .updateViewings:
+				return "me/episodes/viewings/update"
+			case .deleteViewings:
+				return "me/episodes/viewings/delete"
 			}
 		}
 	}
