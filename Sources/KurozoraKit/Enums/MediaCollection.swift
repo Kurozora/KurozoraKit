@@ -76,4 +76,18 @@ public enum MediaCollection: String, Sendable {
 			return "Symbol"
 		}
 	}
+
+	/// The boxes the sized copies of the collection's images fit inside, from smallest to largest.
+	///
+	/// - Tag: MediaCollection-sizedCopyBoxes
+	public var sizedCopyBoxes: [(width: Int, height: Int)] {
+		switch self {
+		case .poster:
+			return [(240, 360), (480, 720)]
+		case .banner:
+			return [(640, 360), (1280, 720)]
+		case .artwork, .logo, .profile, .screenshot, .symbol:
+			return []
+		}
+	}
 }
