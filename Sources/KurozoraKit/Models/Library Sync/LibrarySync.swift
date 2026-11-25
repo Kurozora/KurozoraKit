@@ -144,17 +144,11 @@ public struct LibrarySyncTrackable: Codable, Sendable {
 	/// The trackable's tagline.
 	public let tagline: String?
 
-	/// The poster image URL.
-	public let posterURL: String?
+	/// The trackable's poster.
+	public let poster: Media?
 
-	/// The poster placeholder background color as a hex string.
-	public let posterBackgroundColor: String?
-
-	/// The banner image URL.
-	public let bannerURL: String?
-
-	/// The banner placeholder background color as a hex string.
-	public let bannerBackgroundColor: String?
+	/// The trackable's banner.
+	public let banner: Media?
 
 	/// The trackable's genres pre-joined into a localized display string.
 	public let genresLocalized: String?
@@ -244,8 +238,8 @@ public struct LibrarySyncEpisode: Codable, Sendable {
 	/// The date the episode airs.
 	public let startedAt: Int?
 
-	/// The URL of the episode's banner.
-	public let bannerURL: String?
+	/// The episode's banner.
+	public let banner: Media?
 }
 
 /// The authenticated user's review attached to a library entry.

@@ -35,6 +35,9 @@ public struct Media: Codable, Sendable {
 	/// The quaternary text color of the media.
 	public let textColor4: String?
 
+	/// The color space of the media's colors.
+	public let colorSpace: ColorSpace?
+
 	/// The horizontal focal point of the media in normalized image coordinates `[0, 1]`.
 	public let focalX: Double?
 
@@ -43,6 +46,36 @@ public struct Media: Codable, Sendable {
 
 	/// The relationships belonging to the media.
 	public let relationships: Media.Relationships?
+
+	// MARK: - Initializers
+	/// Creates a media with the given image and colors.
+	///
+	/// - Parameters:
+	///    - url: The url of the media.
+	///    - height: The height of the media.
+	///    - width: The width of the media.
+	///    - backgroundColor: The background color of the media.
+	///    - textColor1: The primary text color of the media.
+	///    - textColor2: The secondary text color of the media.
+	///    - textColor3: The tertiary text color of the media.
+	///    - textColor4: The quaternary text color of the media.
+	///    - colorSpace: The color space of the media's colors.
+	///    - focalX: The horizontal focal point of the media.
+	///    - focalY: The vertical focal point of the media.
+	public init(url: String, height: Int?, width: Int?, backgroundColor: String?, textColor1: String?, textColor2: String?, textColor3: String?, textColor4: String?, colorSpace: ColorSpace?, focalX: Double?, focalY: Double?) {
+		self.url = url
+		self.height = height
+		self.width = width
+		self.backgroundColor = backgroundColor
+		self.textColor1 = textColor1
+		self.textColor2 = textColor2
+		self.textColor3 = textColor3
+		self.textColor4 = textColor4
+		self.colorSpace = colorSpace
+		self.focalX = focalX
+		self.focalY = focalY
+		self.relationships = nil
+	}
 
 	// MARK: - Functions
 	/// Returns the URL of the smallest sized copy of the image that covers the given size.
