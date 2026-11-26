@@ -1161,7 +1161,32 @@ extension KurozoraKit {
 	///
 	/// - Returns: A configured ``DeleteAccountRequest`` ready to be executed.
 	public func deleteAccount(password: String) -> DeleteAccountRequest {
-		DeleteAccountRequest(context: RequestContext(from: self), password: password)
+		DeleteAccountRequest(context: RequestContext(from: self), credential: .password(password))
+	}
+
+	/// Returns a request that deletes the authenticated user's account.
+	///
+	/// - Parameter token: The identity token returned by Sign in with Apple.
+	///
+	/// - Returns: A configured ``DeleteAccountRequest`` ready to be executed.
+	public func deleteAccount(withAppleIDToken token: String) -> DeleteAccountRequest {
+		DeleteAccountRequest(context: RequestContext(from: self), credential: .appleIDToken(token))
+	}
+
+	/// Returns a request that deletes the authenticated user's account.
+	///
+	/// - Parameter passkey: The passkey assertion encoded as WebAuthn JSON.
+	///
+	/// - Returns: A configured ``DeleteAccountRequest`` ready to be executed.
+	public func deleteAccount(withPasskey passkey: String) -> DeleteAccountRequest {
+		DeleteAccountRequest(context: RequestContext(from: self), credential: .passkey(passkey))
+	}
+
+	/// Returns a request that fetches the options for confirming with a passkey.
+	///
+	/// - Returns: A configured ``PasskeyConfirmationOptionsRequest`` ready to be executed.
+	public func passkeyConfirmationOptions() -> PasskeyConfirmationOptionsRequest {
+		PasskeyConfirmationOptionsRequest(context: RequestContext(from: self))
 	}
 
 	/// Returns a request that signs the authenticated user out by invalidating
@@ -1280,7 +1305,29 @@ extension KurozoraKit {
 	///
 	/// - Returns: A configured ``DeleteAccessTokensRequest`` ready to be executed.
 	public func deleteAccessTokens(_ accessTokens: [AccessToken], password: String) -> DeleteAccessTokensRequest {
-		DeleteAccessTokensRequest(context: RequestContext(from: self), accessTokens: accessTokens, password: password)
+		DeleteAccessTokensRequest(context: RequestContext(from: self), accessTokens: accessTokens, credential: .password(password))
+	}
+
+	/// Returns a request that deletes the specified access tokens.
+	///
+	/// - Parameters:
+	///    - accessTokens: The access tokens to delete.
+	///    - token: The identity token returned by Sign in with Apple.
+	///
+	/// - Returns: A configured ``DeleteAccessTokensRequest`` ready to be executed.
+	public func deleteAccessTokens(_ accessTokens: [AccessToken], withAppleIDToken token: String) -> DeleteAccessTokensRequest {
+		DeleteAccessTokensRequest(context: RequestContext(from: self), accessTokens: accessTokens, credential: .appleIDToken(token))
+	}
+
+	/// Returns a request that deletes the specified access tokens.
+	///
+	/// - Parameters:
+	///    - accessTokens: The access tokens to delete.
+	///    - passkey: The passkey assertion encoded as WebAuthn JSON.
+	///
+	/// - Returns: A configured ``DeleteAccessTokensRequest`` ready to be executed.
+	public func deleteAccessTokens(_ accessTokens: [AccessToken], withPasskey passkey: String) -> DeleteAccessTokensRequest {
+		DeleteAccessTokensRequest(context: RequestContext(from: self), accessTokens: accessTokens, credential: .passkey(passkey))
 	}
 
 	/// Returns a request that deletes every access token except the current one from the
@@ -1290,7 +1337,25 @@ extension KurozoraKit {
 	///
 	/// - Returns: A configured ``DeleteAccessTokensRequest`` ready to be executed.
 	public func deleteAllAccessTokens(password: String) -> DeleteAccessTokensRequest {
-		DeleteAccessTokensRequest(context: RequestContext(from: self), deleteAll: true, password: password)
+		DeleteAccessTokensRequest(context: RequestContext(from: self), deleteAll: true, credential: .password(password))
+	}
+
+	/// Returns a request that deletes every access token except the current one.
+	///
+	/// - Parameter token: The identity token returned by Sign in with Apple.
+	///
+	/// - Returns: A configured ``DeleteAccessTokensRequest`` ready to be executed.
+	public func deleteAllAccessTokens(withAppleIDToken token: String) -> DeleteAccessTokensRequest {
+		DeleteAccessTokensRequest(context: RequestContext(from: self), deleteAll: true, credential: .appleIDToken(token))
+	}
+
+	/// Returns a request that deletes every access token except the current one.
+	///
+	/// - Parameter passkey: The passkey assertion encoded as WebAuthn JSON.
+	///
+	/// - Returns: A configured ``DeleteAccessTokensRequest`` ready to be executed.
+	public func deleteAllAccessTokens(withPasskey passkey: String) -> DeleteAccessTokensRequest {
+		DeleteAccessTokensRequest(context: RequestContext(from: self), deleteAll: true, credential: .passkey(passkey))
 	}
 
 	/// Returns a request that fetches the authenticated user's sessions.
@@ -1317,7 +1382,29 @@ extension KurozoraKit {
 	///
 	/// - Returns: A configured ``DeleteSessionsRequest`` ready to be executed.
 	public func deleteSessions(_ sessionIdentities: [SessionIdentity], password: String) -> DeleteSessionsRequest {
-		DeleteSessionsRequest(context: RequestContext(from: self), identities: sessionIdentities, password: password)
+		DeleteSessionsRequest(context: RequestContext(from: self), identities: sessionIdentities, credential: .password(password))
+	}
+
+	/// Returns a request that deletes the specified sessions.
+	///
+	/// - Parameters:
+	///    - sessionIdentities: The identities of the sessions to delete.
+	///    - token: The identity token returned by Sign in with Apple.
+	///
+	/// - Returns: A configured ``DeleteSessionsRequest`` ready to be executed.
+	public func deleteSessions(_ sessionIdentities: [SessionIdentity], withAppleIDToken token: String) -> DeleteSessionsRequest {
+		DeleteSessionsRequest(context: RequestContext(from: self), identities: sessionIdentities, credential: .appleIDToken(token))
+	}
+
+	/// Returns a request that deletes the specified sessions.
+	///
+	/// - Parameters:
+	///    - sessionIdentities: The identities of the sessions to delete.
+	///    - passkey: The passkey assertion encoded as WebAuthn JSON.
+	///
+	/// - Returns: A configured ``DeleteSessionsRequest`` ready to be executed.
+	public func deleteSessions(_ sessionIdentities: [SessionIdentity], withPasskey passkey: String) -> DeleteSessionsRequest {
+		DeleteSessionsRequest(context: RequestContext(from: self), identities: sessionIdentities, credential: .passkey(passkey))
 	}
 
 	/// Returns a request that deletes every session from the authenticated user's active sessions.
@@ -1326,7 +1413,25 @@ extension KurozoraKit {
 	///
 	/// - Returns: A configured ``DeleteSessionsRequest`` ready to be executed.
 	public func deleteAllSessions(password: String) -> DeleteSessionsRequest {
-		DeleteSessionsRequest(context: RequestContext(from: self), deleteAll: true, password: password)
+		DeleteSessionsRequest(context: RequestContext(from: self), deleteAll: true, credential: .password(password))
+	}
+
+	/// Returns a request that deletes every session from the authenticated user's active sessions.
+	///
+	/// - Parameter token: The identity token returned by Sign in with Apple.
+	///
+	/// - Returns: A configured ``DeleteSessionsRequest`` ready to be executed.
+	public func deleteAllSessions(withAppleIDToken token: String) -> DeleteSessionsRequest {
+		DeleteSessionsRequest(context: RequestContext(from: self), deleteAll: true, credential: .appleIDToken(token))
+	}
+
+	/// Returns a request that deletes every session from the authenticated user's active sessions.
+	///
+	/// - Parameter passkey: The passkey assertion encoded as WebAuthn JSON.
+	///
+	/// - Returns: A configured ``DeleteSessionsRequest`` ready to be executed.
+	public func deleteAllSessions(withPasskey passkey: String) -> DeleteSessionsRequest {
+		DeleteSessionsRequest(context: RequestContext(from: self), deleteAll: true, credential: .passkey(passkey))
 	}
 }
 
@@ -1341,7 +1446,29 @@ extension KurozoraKit {
 	///
 	/// - Returns: A configured ``ClearLibraryRequest`` ready to be executed.
 	public func clearLibrary(_ kind: LibraryKind, password: String) -> ClearLibraryRequest {
-		ClearLibraryRequest(context: RequestContext(from: self), kind: kind, password: password)
+		ClearLibraryRequest(context: RequestContext(from: self), kind: kind, credential: .password(password))
+	}
+
+	/// Returns a request that clears the authenticated user's library of the specified kind.
+	///
+	/// - Parameters:
+	///    - kind: The kind of library to clear.
+	///    - token: The identity token returned by Sign in with Apple.
+	///
+	/// - Returns: A configured ``ClearLibraryRequest`` ready to be executed.
+	public func clearLibrary(_ kind: LibraryKind, withAppleIDToken token: String) -> ClearLibraryRequest {
+		ClearLibraryRequest(context: RequestContext(from: self), kind: kind, credential: .appleIDToken(token))
+	}
+
+	/// Returns a request that clears the authenticated user's library of the specified kind.
+	///
+	/// - Parameters:
+	///    - kind: The kind of library to clear.
+	///    - passkey: The passkey assertion encoded as WebAuthn JSON.
+	///
+	/// - Returns: A configured ``ClearLibraryRequest`` ready to be executed.
+	public func clearLibrary(_ kind: LibraryKind, withPasskey passkey: String) -> ClearLibraryRequest {
+		ClearLibraryRequest(context: RequestContext(from: self), kind: kind, credential: .passkey(passkey))
 	}
 
 	/// Returns a request that imports a library file into the authenticated

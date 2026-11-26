@@ -12,12 +12,12 @@ import Foundation
 public struct DeleteAccountRequest: Sendable {
 	// MARK: - Properties
 	private let context: RequestContext
-	private let password: String
+	private let credential: IdentityCredential
 
 	// MARK: - Initializers
-	internal init(context: RequestContext, password: String) {
+	internal init(context: RequestContext, credential: IdentityCredential) {
 		self.context = context
-		self.password = password
+		self.credential = credential
 	}
 
 	// MARK: - Execution
@@ -28,7 +28,7 @@ public struct DeleteAccountRequest: Sendable {
 			path: KKEndpoint.Users.delete.endpointValue,
 			method: .delete,
 			headers: self.context.headers,
-			query: ["password": self.password]
+			query: self.credential.parameters
 		)
 		let response = try await self.context.client.send(request)
 		self.context.applySignOut()

@@ -28,6 +28,9 @@ public extension User {
 		/// Included only for the currently signed in user.
 		public let siwaIsEnabled: Bool?
 
+		/// Whether the user has added a passkey.
+		public let passkeyIsEnabled: Bool?
+
 		/// The biography text of the user.
 		public var biography: String?
 

@@ -1195,6 +1195,9 @@ extension KKEndpoint {
 		/// The endpoint to update the authenticated user's settings.
 		case settingsUpdate
 
+		/// The endpoint to the options for confirming it's the authenticated user with a passkey.
+		case passkeyConfirmationOptions
+
 		/// The endpoint to the authenticated user's followers list.
 		case followers
 
@@ -1225,6 +1228,8 @@ extension KKEndpoint {
 				return "me/settings"
 			case .settingsUpdate:
 				return "me/settings"
+			case .passkeyConfirmationOptions:
+				return "me/passkeys/confirm/options"
 			case .followers:
 				return "me/followers"
 			case .following:

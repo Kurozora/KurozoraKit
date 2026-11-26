@@ -14,30 +14,30 @@ public struct DeleteSessionsRequest: Sendable {
 	private let context: RequestContext
 	private let identities: [SessionIdentity]
 	private let deleteAll: Bool
-	private let password: String
+	private let credential: IdentityCredential
 
 	// MARK: - Initializers
-	internal init(context: RequestContext, identities: [SessionIdentity], password: String) {
+	internal init(context: RequestContext, identities: [SessionIdentity], credential: IdentityCredential) {
 		self.context = context
 		self.identities = identities
 		self.deleteAll = false
-		self.password = password
+		self.credential = credential
 	}
 
-	internal init(context: RequestContext, deleteAll: Bool, password: String) {
+	internal init(context: RequestContext, deleteAll: Bool, credential: IdentityCredential) {
 		self.context = context
 		self.identities = []
 		self.deleteAll = deleteAll
-		self.password = password
+		self.credential = credential
 	}
 
 	// MARK: - Execution
 	/// Executes the request and returns the decoded response.
 	public func response() async throws -> KKSuccess {
-		let parameters: [String: Any] = [
-			"identities": self.deleteAll ? "all" : self.identities.map { $0.id.rawValue }.joined(separator: ","),
-			"password": self.password
+		var parameters: [String: Any] = [
+			"identities": self.deleteAll ? "all" : self.identities.map { $0.id.rawValue }.joined(separator: ",")
 		]
+		parameters.merge(self.credential.parameters) { $1 }
 
 		let request = KKRequest<KKSuccess>(
 			path: KKEndpoint.Me.Sessions.deleteMultiple.endpointValue,
