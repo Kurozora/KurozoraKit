@@ -1066,6 +1066,9 @@ extension KKEndpoint {
 		/// The endpoint to sign in a user using Sign in with Apple.
 		case siwaSignIn
 
+		/// The endpoint to link Sign in with Apple to the authenticated user.
+		case siwaLink
+
 		/// The endpoint for resolving a two-factor authentication challenge.
 		case twoFactorChallenge
 
@@ -1132,6 +1135,8 @@ extension KKEndpoint {
 				return "users/signin"
 			case .siwaSignIn:
 				return "users/siwa/signin"
+			case .siwaLink:
+				return "users/siwa/link"
 			case .twoFactorChallenge:
 				return "users/two-factor-challenge"
 			case .resetPassword:

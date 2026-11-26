@@ -1110,6 +1110,17 @@ extension KurozoraKit {
 		SignInWithAppleRequest(context: RequestContext(from: self), token: token)
 	}
 
+	/// Returns a request that links Sign in with Apple to the authenticated user's account.
+	///
+	/// - Parameters:
+	///    - token: The identity token returned by Sign in with Apple.
+	///    - usesAppleEmail: Whether the account's email address is replaced with the Apple Account's email address.
+	///
+	/// - Returns: A configured ``SignInWithAppleLinkRequest`` ready to be executed.
+	public func linkSignInWithApple(withAppleIDToken token: String, usesAppleEmail: Bool) -> SignInWithAppleLinkRequest {
+		SignInWithAppleLinkRequest(context: RequestContext(from: self), token: token, usesAppleEmail: usesAppleEmail)
+	}
+
 	/// Returns a request that resolves a two-factor authentication challenge.
 	///
 	/// - Parameter token: The challenge token issued by ``SignInRequest``.
