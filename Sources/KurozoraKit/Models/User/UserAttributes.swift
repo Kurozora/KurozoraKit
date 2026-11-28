@@ -31,6 +31,9 @@ public extension User {
 		/// Whether the user has added a passkey.
 		public let passkeyIsEnabled: Bool?
 
+		/// Whether the user has turned on two-factor authentication.
+		public let twoFactorIsEnabled: Bool?
+
 		/// The biography text of the user.
 		public var biography: String?
 

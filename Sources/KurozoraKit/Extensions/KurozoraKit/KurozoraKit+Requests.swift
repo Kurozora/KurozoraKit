@@ -1199,6 +1199,287 @@ extension KurozoraKit {
 	}
 }
 
+// MARK: - Passkeys
+extension KurozoraKit {
+	/// Returns a request that fetches the options for signing in with a passkey.
+	///
+	/// - Returns: A configured ``PasskeySignInOptionsRequest`` ready to be executed.
+	public func passkeySignInOptions() -> PasskeySignInOptionsRequest {
+		PasskeySignInOptionsRequest(context: RequestContext(from: self))
+	}
+
+	/// Returns a request that signs a user in with a passkey.
+	///
+	/// - Parameter credential: The passkey assertion encoded as WebAuthn JSON.
+	///
+	/// - Returns: A configured ``PasskeySignInRequest`` ready to be executed.
+	public func signIn(withPasskey credential: String) -> PasskeySignInRequest {
+		PasskeySignInRequest(context: RequestContext(from: self), credential: credential)
+	}
+
+	/// Returns a request that fetches the options for creating the passkey of a new account.
+	///
+	/// - Parameters:
+	///   - username: The username of the new account.
+	///   - emailAddress: The email address of the new account.
+	///
+	/// - Returns: A configured ``PasskeySignUpOptionsRequest`` ready to be executed.
+	public func passkeySignUpOptions(username: String, emailAddress: String) -> PasskeySignUpOptionsRequest {
+		PasskeySignUpOptionsRequest(context: RequestContext(from: self), username: username, emailAddress: emailAddress)
+	}
+
+	#if canImport(UIKit)
+	/// Returns a request that creates a new account with a passkey.
+	///
+	/// - Parameters:
+	///   - credential: The passkey registration encoded as WebAuthn JSON.
+	///   - name: The name of the passkey.
+	///   - profileImage: The profile image of the new account.
+	///
+	/// - Returns: A configured ``PasskeySignUpRequest`` ready to be executed.
+	public func signUp(withPasskey credential: String, named name: String, profileImage: UIImage? = nil) -> PasskeySignUpRequest {
+		PasskeySignUpRequest(context: RequestContext(from: self), name: name, credential: credential, profileImageData: profileImage?.jpegData(compressionQuality: 0.1))
+	}
+	#endif
+
+	/// Returns a request that fetches the authenticated user's passkeys.
+	///
+	/// - Returns: A configured ``PasskeysRequest`` ready to be executed.
+	public func passkeys() -> PasskeysRequest {
+		PasskeysRequest(context: RequestContext(from: self))
+	}
+
+	/// Returns a request that fetches the options for adding a passkey.
+	///
+	/// - Parameter password: The user's password.
+	///
+	/// - Returns: A configured ``PasskeyRegistrationOptionsRequest`` ready to be executed.
+	public func passkeyRegistrationOptions(password: String) -> PasskeyRegistrationOptionsRequest {
+		PasskeyRegistrationOptionsRequest(context: RequestContext(from: self), credential: .password(password))
+	}
+
+	/// Returns a request that fetches the options for adding a passkey.
+	///
+	/// - Parameter token: The identity token returned by Sign in with Apple.
+	///
+	/// - Returns: A configured ``PasskeyRegistrationOptionsRequest`` ready to be executed.
+	public func passkeyRegistrationOptions(withAppleIDToken token: String) -> PasskeyRegistrationOptionsRequest {
+		PasskeyRegistrationOptionsRequest(context: RequestContext(from: self), credential: .appleIDToken(token))
+	}
+
+	/// Returns a request that fetches the options for adding a passkey.
+	///
+	/// - Parameter passkey: The passkey assertion encoded as WebAuthn JSON.
+	///
+	/// - Returns: A configured ``PasskeyRegistrationOptionsRequest`` ready to be executed.
+	public func passkeyRegistrationOptions(withPasskey passkey: String) -> PasskeyRegistrationOptionsRequest {
+		PasskeyRegistrationOptionsRequest(context: RequestContext(from: self), credential: .passkey(passkey))
+	}
+
+	/// Returns a request that adds a passkey to the authenticated user.
+	///
+	/// - Parameters:
+	///   - credential: The passkey registration encoded as WebAuthn JSON.
+	///   - name: The name of the passkey.
+	///
+	/// - Returns: A configured ``AddPasskeyRequest`` ready to be executed.
+	public func addPasskey(_ credential: String, named name: String) -> AddPasskeyRequest {
+		AddPasskeyRequest(context: RequestContext(from: self), name: name, credential: credential)
+	}
+
+	/// Returns a request that removes a passkey from the authenticated user.
+	///
+	/// - Parameters:
+	///   - passkey: The passkey to remove.
+	///   - password: The user's password.
+	///
+	/// - Returns: A configured ``DeletePasskeyRequest`` ready to be executed.
+	public func deletePasskey(_ passkey: Passkey, password: String) -> DeletePasskeyRequest {
+		DeletePasskeyRequest(context: RequestContext(from: self), passkeyID: passkey.id, credential: .password(password))
+	}
+
+	/// Returns a request that removes a passkey from the authenticated user.
+	///
+	/// - Parameters:
+	///   - passkey: The passkey to remove.
+	///   - token: The identity token returned by Sign in with Apple.
+	///
+	/// - Returns: A configured ``DeletePasskeyRequest`` ready to be executed.
+	public func deletePasskey(_ passkey: Passkey, withAppleIDToken token: String) -> DeletePasskeyRequest {
+		DeletePasskeyRequest(context: RequestContext(from: self), passkeyID: passkey.id, credential: .appleIDToken(token))
+	}
+
+	/// Returns a request that removes a passkey from the authenticated user.
+	///
+	/// - Parameters:
+	///   - passkey: The passkey to remove.
+	///   - assertion: The passkey assertion encoded as WebAuthn JSON.
+	///
+	/// - Returns: A configured ``DeletePasskeyRequest`` ready to be executed.
+	public func deletePasskey(_ passkey: Passkey, withPasskey assertion: String) -> DeletePasskeyRequest {
+		DeletePasskeyRequest(context: RequestContext(from: self), passkeyID: passkey.id, credential: .passkey(assertion))
+	}
+}
+
+// MARK: - Password
+extension KurozoraKit {
+	/// Returns a request that changes the authenticated user's password.
+	///
+	/// - Parameters:
+	///   - newPassword: The new password.
+	///   - confirmation: The new password typed a second time.
+	///   - password: The user's current password.
+	///
+	/// - Returns: A configured ``UpdatePasswordRequest`` ready to be executed.
+	public func updatePassword(to newPassword: String, confirmation: String, password: String) -> UpdatePasswordRequest {
+		UpdatePasswordRequest(context: RequestContext(from: self), newPassword: newPassword, newPasswordConfirmation: confirmation, credential: .password(password))
+	}
+
+	/// Returns a request that changes the authenticated user's password.
+	///
+	/// - Parameters:
+	///   - newPassword: The new password.
+	///   - confirmation: The new password typed a second time.
+	///   - token: The identity token returned by Sign in with Apple.
+	///
+	/// - Returns: A configured ``UpdatePasswordRequest`` ready to be executed.
+	public func updatePassword(to newPassword: String, confirmation: String, withAppleIDToken token: String) -> UpdatePasswordRequest {
+		UpdatePasswordRequest(context: RequestContext(from: self), newPassword: newPassword, newPasswordConfirmation: confirmation, credential: .appleIDToken(token))
+	}
+
+	/// Returns a request that changes the authenticated user's password.
+	///
+	/// - Parameters:
+	///   - newPassword: The new password.
+	///   - confirmation: The new password typed a second time.
+	///   - passkey: The passkey assertion encoded as WebAuthn JSON.
+	///
+	/// - Returns: A configured ``UpdatePasswordRequest`` ready to be executed.
+	public func updatePassword(to newPassword: String, confirmation: String, withPasskey passkey: String) -> UpdatePasswordRequest {
+		UpdatePasswordRequest(context: RequestContext(from: self), newPassword: newPassword, newPasswordConfirmation: confirmation, credential: .passkey(passkey))
+	}
+}
+
+// MARK: - Two-Factor Authentication
+extension KurozoraKit {
+	/// Returns a request that starts setting up two-factor authentication.
+	///
+	/// - Parameter password: The user's password.
+	///
+	/// - Returns: A configured ``EnableTwoFactorRequest`` ready to be executed.
+	public func enableTwoFactor(password: String) -> EnableTwoFactorRequest {
+		EnableTwoFactorRequest(context: RequestContext(from: self), credential: .password(password))
+	}
+
+	/// Returns a request that starts setting up two-factor authentication.
+	///
+	/// - Parameter token: The identity token returned by Sign in with Apple.
+	///
+	/// - Returns: A configured ``EnableTwoFactorRequest`` ready to be executed.
+	public func enableTwoFactor(withAppleIDToken token: String) -> EnableTwoFactorRequest {
+		EnableTwoFactorRequest(context: RequestContext(from: self), credential: .appleIDToken(token))
+	}
+
+	/// Returns a request that starts setting up two-factor authentication.
+	///
+	/// - Parameter passkey: The passkey assertion encoded as WebAuthn JSON.
+	///
+	/// - Returns: A configured ``EnableTwoFactorRequest`` ready to be executed.
+	public func enableTwoFactor(withPasskey passkey: String) -> EnableTwoFactorRequest {
+		EnableTwoFactorRequest(context: RequestContext(from: self), credential: .passkey(passkey))
+	}
+
+	/// Returns a request that finishes setting up two-factor authentication.
+	///
+	/// - Parameter code: The verification code from the authenticator app.
+	///
+	/// - Returns: A configured ``ConfirmTwoFactorRequest`` ready to be executed.
+	public func confirmTwoFactor(code: String) -> ConfirmTwoFactorRequest {
+		ConfirmTwoFactorRequest(context: RequestContext(from: self), code: code)
+	}
+
+	/// Returns a request that fetches the recovery codes.
+	///
+	/// - Parameter password: The user's password.
+	///
+	/// - Returns: A configured ``TwoFactorRecoveryCodesRequest`` ready to be executed.
+	public func twoFactorRecoveryCodes(password: String) -> TwoFactorRecoveryCodesRequest {
+		TwoFactorRecoveryCodesRequest(context: RequestContext(from: self), regenerates: false, credential: .password(password))
+	}
+
+	/// Returns a request that fetches the recovery codes.
+	///
+	/// - Parameter token: The identity token returned by Sign in with Apple.
+	///
+	/// - Returns: A configured ``TwoFactorRecoveryCodesRequest`` ready to be executed.
+	public func twoFactorRecoveryCodes(withAppleIDToken token: String) -> TwoFactorRecoveryCodesRequest {
+		TwoFactorRecoveryCodesRequest(context: RequestContext(from: self), regenerates: false, credential: .appleIDToken(token))
+	}
+
+	/// Returns a request that fetches the recovery codes.
+	///
+	/// - Parameter passkey: The passkey assertion encoded as WebAuthn JSON.
+	///
+	/// - Returns: A configured ``TwoFactorRecoveryCodesRequest`` ready to be executed.
+	public func twoFactorRecoveryCodes(withPasskey passkey: String) -> TwoFactorRecoveryCodesRequest {
+		TwoFactorRecoveryCodesRequest(context: RequestContext(from: self), regenerates: false, credential: .passkey(passkey))
+	}
+
+	/// Returns a request that replaces the recovery codes.
+	///
+	/// - Parameter password: The user's password.
+	///
+	/// - Returns: A configured ``TwoFactorRecoveryCodesRequest`` ready to be executed.
+	public func regenerateTwoFactorRecoveryCodes(password: String) -> TwoFactorRecoveryCodesRequest {
+		TwoFactorRecoveryCodesRequest(context: RequestContext(from: self), regenerates: true, credential: .password(password))
+	}
+
+	/// Returns a request that replaces the recovery codes.
+	///
+	/// - Parameter token: The identity token returned by Sign in with Apple.
+	///
+	/// - Returns: A configured ``TwoFactorRecoveryCodesRequest`` ready to be executed.
+	public func regenerateTwoFactorRecoveryCodes(withAppleIDToken token: String) -> TwoFactorRecoveryCodesRequest {
+		TwoFactorRecoveryCodesRequest(context: RequestContext(from: self), regenerates: true, credential: .appleIDToken(token))
+	}
+
+	/// Returns a request that replaces the recovery codes.
+	///
+	/// - Parameter passkey: The passkey assertion encoded as WebAuthn JSON.
+	///
+	/// - Returns: A configured ``TwoFactorRecoveryCodesRequest`` ready to be executed.
+	public func regenerateTwoFactorRecoveryCodes(withPasskey passkey: String) -> TwoFactorRecoveryCodesRequest {
+		TwoFactorRecoveryCodesRequest(context: RequestContext(from: self), regenerates: true, credential: .passkey(passkey))
+	}
+
+	/// Returns a request that turns off two-factor authentication.
+	///
+	/// - Parameter password: The user's password.
+	///
+	/// - Returns: A configured ``DisableTwoFactorRequest`` ready to be executed.
+	public func disableTwoFactor(password: String) -> DisableTwoFactorRequest {
+		DisableTwoFactorRequest(context: RequestContext(from: self), credential: .password(password))
+	}
+
+	/// Returns a request that turns off two-factor authentication.
+	///
+	/// - Parameter token: The identity token returned by Sign in with Apple.
+	///
+	/// - Returns: A configured ``DisableTwoFactorRequest`` ready to be executed.
+	public func disableTwoFactor(withAppleIDToken token: String) -> DisableTwoFactorRequest {
+		DisableTwoFactorRequest(context: RequestContext(from: self), credential: .appleIDToken(token))
+	}
+
+	/// Returns a request that turns off two-factor authentication.
+	///
+	/// - Parameter passkey: The passkey assertion encoded as WebAuthn JSON.
+	///
+	/// - Returns: A configured ``DisableTwoFactorRequest`` ready to be executed.
+	public func disableTwoFactor(withPasskey passkey: String) -> DisableTwoFactorRequest {
+		DisableTwoFactorRequest(context: RequestContext(from: self), credential: .passkey(passkey))
+	}
+}
+
 // MARK: - Profile (Me)
 extension KurozoraKit {
 	/// Returns a request that fetches the authenticated user's profile details.

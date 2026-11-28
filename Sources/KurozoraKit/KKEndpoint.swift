@@ -1075,6 +1075,18 @@ extension KKEndpoint {
 		/// The endpoint to reset a user's password.
 		case resetPassword
 
+		/// The endpoint to the options for signing in with a passkey.
+		case passkeySignInOptions
+
+		/// The endpoint to sign in a user with a passkey.
+		case passkeySignIn
+
+		/// The endpoint to the options for creating the passkey of a new account.
+		case passkeySignUpOptions
+
+		/// The endpoint to sign up a user with a passkey.
+		case passkeySignUp
+
 		/// The endpoint to block or unblock a user.
 		case block(_ userIdentity: UserIdentity)
 
@@ -1141,6 +1153,14 @@ extension KKEndpoint {
 				return "users/two-factor-challenge"
 			case .resetPassword:
 				return "users/reset-password"
+			case .passkeySignInOptions:
+				return "users/passkeys/signin/options"
+			case .passkeySignIn:
+				return "users/passkeys/signin"
+			case .passkeySignUpOptions:
+				return "users/passkeys/signup/options"
+			case .passkeySignUp:
+				return "users/passkeys/signup"
 			case .block(let userIdentity):
 				return "users/\(userIdentity.id)/block"
 			case .blocking(let userIdentity):
@@ -1198,6 +1218,33 @@ extension KKEndpoint {
 		/// The endpoint to the options for confirming it's the authenticated user with a passkey.
 		case passkeyConfirmationOptions
 
+		/// The endpoint to the authenticated user's passkeys.
+		case passkeys
+
+		/// The endpoint to the options for adding a passkey to the authenticated user.
+		case passkeyRegistrationOptions
+
+		/// The endpoint to remove a passkey from the authenticated user.
+		case passkeyDelete(_ credentialID: String)
+
+		/// The endpoint to change the authenticated user's password.
+		case passwordUpdate
+
+		/// The endpoint to start setting up two-factor authentication.
+		case twoFactorEnable
+
+		/// The endpoint to finish setting up two-factor authentication.
+		case twoFactorConfirm
+
+		/// The endpoint to the two-factor authentication recovery codes.
+		case twoFactorRecoveryCodes
+
+		/// The endpoint to replace the two-factor authentication recovery codes.
+		case twoFactorRecoveryCodesUpdate
+
+		/// The endpoint to turn off two-factor authentication.
+		case twoFactorDelete
+
 		/// The endpoint to the authenticated user's followers list.
 		case followers
 
@@ -1230,6 +1277,24 @@ extension KKEndpoint {
 				return "me/settings"
 			case .passkeyConfirmationOptions:
 				return "me/passkeys/confirm/options"
+			case .passkeys:
+				return "me/passkeys"
+			case .passkeyRegistrationOptions:
+				return "me/passkeys/options"
+			case .passkeyDelete(let credentialID):
+				return "me/passkeys/\(credentialID)/delete"
+			case .passwordUpdate:
+				return "me/password"
+			case .twoFactorEnable:
+				return "me/two-factor"
+			case .twoFactorConfirm:
+				return "me/two-factor/confirm"
+			case .twoFactorRecoveryCodes:
+				return "me/two-factor/recovery-codes"
+			case .twoFactorRecoveryCodesUpdate:
+				return "me/two-factor/recovery-codes/update"
+			case .twoFactorDelete:
+				return "me/two-factor/delete"
 			case .followers:
 				return "me/followers"
 			case .following:

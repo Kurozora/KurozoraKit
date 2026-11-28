@@ -35,6 +35,16 @@ extension PasskeyOptions {
 			case timeout
 			case userVerification
 		}
+
+		// MARK: - Initializers
+		public init(from decoder: any Decoder) throws {
+			let container = try decoder.container(keyedBy: CodingKeys.self)
+			self.challenge = try container.decode(String.self, forKey: .challenge)
+			self.relyingPartyID = try container.decode(String.self, forKey: .relyingPartyID)
+			self.allowCredentials = try container.decodeIfPresent([PasskeyOptions.Credential].self, forKey: .allowCredentials) ?? []
+			self.timeout = try container.decodeIfPresent(Int.self, forKey: .timeout)
+			self.userVerification = try container.decodeIfPresent(String.self, forKey: .userVerification)
+		}
 	}
 
 	/// A root object that stores the identity of a passkey the user can confirm with.
