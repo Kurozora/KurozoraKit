@@ -17,10 +17,11 @@ extension UIDevice {
 		var systemInfo = utsname()
 		uname(&systemInfo)
 		let machineMirror = Mirror(reflecting: systemInfo.machine)
-		let identifier = machineMirror.children.reduce("") { identifier, element in
+		let machineIdentifier = machineMirror.children.reduce("") { identifier, element in
 			guard let value = element.value as? Int8, value != 0 else { return identifier }
 			return identifier + String(UnicodeScalar(UInt8(value)))
 		}
+		let identifier = UIDevice.macModelIdentifier ?? machineIdentifier
 
 		/// Maps the given identifier to a device name.
 		///
@@ -32,7 +33,7 @@ extension UIDevice {
 			switch identifier {
 			// iPod
 			case "iPod1,1":												return "iPod touch"
-			case "iPod2,1":												return "iPod touch (2nd genertion)"
+			case "iPod2,1":												return "iPod touch (2nd generation)"
 			case "iPod3,1":												return "iPod touch (3rd generation)"
 			case "iPod4,1":												return "iPod touch (4th generation)"
 			case "iPod5,1":												return "iPod touch (5th generation)"
@@ -91,6 +92,9 @@ extension UIDevice {
 			case "iPhone18,3":											return "iPhone 17"
 			case "iPhone18,4":											return "iPhone Air"
 			case "iPhone18,5":											return "iPhone 17e"
+			case "iPhone19,2":											return "iPhone 18 Pro"
+			case "iPhone19,3", "iPhone19,7":							return "iPhone 18 Pro Max"
+			case "iPhone19,4":											return "iPhone Duo"
 			// iPad
 			case "iPad1,1", "iPad1,2":									return "iPad"
 			case "iPad2,1", "iPad2,2", "iPad2,3", "iPad2,4":			return "iPad 2"
@@ -116,10 +120,12 @@ extension UIDevice {
 			case "iPad11,1", "iPad11,2":								return "iPad mini (5th generation)"
 			case "iPad11,3", "iPad11,4":								return "iPad Air (3rd generation)"
 			case "iPad11,6", "iPad11,7":								return "iPad (8th generation)"
+			case "iPad12,1", "iPad12,2":								return "iPad (9th generation)"
 			case "iPad13,1", "iPad13,2":								return "iPad Air (4th generation)"
 			case "iPad13,4", "iPad13,5", "iPad13,6", "iPad13,7": 		return "iPad Pro (11-inch) (3rd generation)"
 			case "iPad13,8", "iPad13,9", "iPad13,10", "iPad13,11":		return "iPad Pro (12.9-inch) (5th generation)"
 			case "iPad13,16", "iPad13,17":								return "iPad Air (5th generation)"
+			case "iPad13,18", "iPad13,19":								return "iPad (10th generation)"
 			case "iPad14,1", "iPad14,2":								return "iPad mini (6th generation)"
 			case "iPad14,3", "iPad14,4":								return "iPad Pro (11-inch) (4th generation)"
 			case "iPad14,5", "iPad14,6":								return "iPad Pro (12.9-inch) (6th generation)"
@@ -131,6 +137,11 @@ extension UIDevice {
 			case "iPad15,3", "iPad15,4":								return "iPad Air (11-inch) (M3)"
 			case "iPad15,5", "iPad15,6":								return "iPad Air (13-inch) (M3)"
 			case "iPad15,7", "iPad15,8":								return "iPad (A16)"
+			case "iPad16,8", "iPad16,9":								return "iPad Air (11-inch) (M4)"
+			case "iPad16,10", "iPad16,11":								return "iPad Air (13-inch) (M4)"
+			case "iPad17,1", "iPad17,2":								return "iPad Pro (11-inch) (M5)"
+			case "iPad17,3", "iPad17,4":								return "iPad Pro (13-inch) (M5)"
+			case "iPad19,1", "iPad19,2":								return "iPad mini (A20 Pro)"
 			// Apple TV
 			case "AppleTV1,1":											return "Apple TV (1st generation)"
 			case "AppleTV2,1":											return "Apple TV (2nd generation)"
@@ -139,9 +150,114 @@ extension UIDevice {
 			case "AppleTV5,3":											return "Apple TV (4th generation)"
 			case "AppleTV6,2":											return "Apple TV 4K"
 			case "AppleTV11,1":											return "Apple TV 4K (2nd generation)"
+			case "AppleTV14,1":											return "Apple TV 4K (3rd generation)"
+			case "AppleTV18,1":											return "Apple TV 4K (4th generation)"
 			// HomePod
 			case "AudioAccessory1,1", "AudioAccessory1,2":				return "HomePod"
 			case "AudioAccessory5,1":									return "HomePod mini"
+			case "AudioAccessory6,1":									return "HomePod (2nd generation)"
+			case "AudioAccessory11,1":									return "HomePod mini 2"
+			// Apple HomeView
+			case "HomeAccessory17,1", "HomeAccessory17,2":				return "Apple HomeView"
+			// Apple Vision Pro
+			case "RealityDevice14,1":									return "Apple Vision Pro"
+			case "RealityDevice17,1":									return "Apple Vision Pro (M5)"
+			// Mac
+			case "MacBook9,1":											return "MacBook (Retina, 12-inch, Early 2016)"
+			case "MacBook10,1":											return "MacBook (Retina, 12-inch, 2017)"
+			case "MacBookAir7,1":										return "MacBook Air (11-inch, Early 2015)"
+			case "MacBookAir7,2":										return "MacBook Air (13-inch, Early 2015 or 2017)"
+			case "MacBookAir8,1":										return "MacBook Air (Retina, 13-inch, 2018)"
+			case "MacBookAir8,2":										return "MacBook Air (Retina, 13-inch, 2019)"
+			case "MacBookAir9,1":										return "MacBook Air (Retina, 13-inch, 2020)"
+			case "MacBookAir10,1":										return "MacBook Air (M1, 2020)"
+			case "Mac14,2":												return "MacBook Air (M2, 2022)"
+			case "Mac14,15":											return "MacBook Air (15-inch, M2, 2023)"
+			case "Mac15,12":											return "MacBook Air (13-inch, M3, 2024)"
+			case "Mac15,13":											return "MacBook Air (15-inch, M3, 2024)"
+			case "Mac16,12":											return "MacBook Air (13-inch, M4, 2025)"
+			case "Mac16,13":											return "MacBook Air (15-inch, M4, 2025)"
+			case "Mac17,3":												return "MacBook Air (13-inch, M5)"
+			case "Mac17,4":												return "MacBook Air (15-inch, M5)"
+			case "Mac17,5":												return "MacBook Neo"
+			case "MacBookPro11,4", "MacBookPro11,5":					return "MacBook Pro (Retina, 15-inch, Mid 2015)"
+			case "MacBookPro12,1":										return "MacBook Pro (Retina, 13-inch, Early 2015)"
+			case "MacBookPro13,1":										return "MacBook Pro (13-inch, 2016, Two Thunderbolt 3 ports)"
+			case "MacBookPro13,2":										return "MacBook Pro (13-inch, 2016, Four Thunderbolt 3 ports)"
+			case "MacBookPro13,3":										return "MacBook Pro (15-inch, 2016)"
+			case "MacBookPro14,1":										return "MacBook Pro (13-inch, 2017, Two Thunderbolt 3 ports)"
+			case "MacBookPro14,2":										return "MacBook Pro (13-inch, 2017, Four Thunderbolt 3 ports)"
+			case "MacBookPro14,3":										return "MacBook Pro (15-inch, 2017)"
+			case "MacBookPro15,1", "MacBookPro15,3":					return "MacBook Pro (15-inch, 2018 or 2019)"
+			case "MacBookPro15,2":										return "MacBook Pro (13-inch, 2018 or 2019, Four Thunderbolt 3 ports)"
+			case "MacBookPro15,4":										return "MacBook Pro (13-inch, 2019, Two Thunderbolt 3 ports)"
+			case "MacBookPro16,1", "MacBookPro16,4":					return "MacBook Pro (16-inch, 2019)"
+			case "MacBookPro16,2":										return "MacBook Pro (13-inch, 2020, Four Thunderbolt 3 ports)"
+			case "MacBookPro16,3":										return "MacBook Pro (13-inch, 2020, Two Thunderbolt 3 ports)"
+			case "MacBookPro17,1":										return "MacBook Pro (13-inch, M1, 2020)"
+			case "MacBookPro18,1":										return "MacBook Pro (16-inch, M1 Pro, 2021)"
+			case "MacBookPro18,2":										return "MacBook Pro (16-inch, M1 Max, 2021)"
+			case "MacBookPro18,3":										return "MacBook Pro (14-inch, M1 Pro, 2021)"
+			case "MacBookPro18,4":										return "MacBook Pro (14-inch, M1 Max, 2021)"
+			case "Mac14,7":												return "MacBook Pro (13-inch, M2, 2022)"
+			case "Mac14,9":												return "MacBook Pro (14-inch, M2 Pro, 2023)"
+			case "Mac14,5":												return "MacBook Pro (14-inch, M2 Max, 2023)"
+			case "Mac14,10":											return "MacBook Pro (16-inch, M2 Pro, 2023)"
+			case "Mac14,6":												return "MacBook Pro (16-inch, M2 Max, 2023)"
+			case "Mac15,3":												return "MacBook Pro (14-inch, M3, Nov 2023)"
+			case "Mac15,6":												return "MacBook Pro (14-inch, M3 Pro, Nov 2023)"
+			case "Mac15,8", "Mac15,10":									return "MacBook Pro (14-inch, M3 Max, Nov 2023)"
+			case "Mac15,7":												return "MacBook Pro (16-inch, M3 Pro, Nov 2023)"
+			case "Mac15,9", "Mac15,11":									return "MacBook Pro (16-inch, M3 Max, Nov 2023)"
+			case "Mac16,1":												return "MacBook Pro (14-inch, M4, 2024)"
+			case "Mac16,8":												return "MacBook Pro (14-inch, M4 Pro, 2024)"
+			case "Mac16,6":												return "MacBook Pro (14-inch, M4 Max, 2024)"
+			case "Mac16,7":												return "MacBook Pro (16-inch, M4 Pro, 2024)"
+			case "Mac16,5":												return "MacBook Pro (16-inch, M4 Max, 2024)"
+			case "Mac17,2":												return "MacBook Pro (14-inch, M5)"
+			case "Mac17,9":												return "MacBook Pro (14-inch, M5 Pro)"
+			case "Mac17,7":												return "MacBook Pro (14-inch, M5 Max)"
+			case "Mac17,8":												return "MacBook Pro (16-inch, M5 Pro)"
+			case "Mac17,6":												return "MacBook Pro (16-inch, M5 Max)"
+			case "Mac17,13":											return "MacBook Pro (14-inch PROLED XDR, M5 Pro)"
+			case "Mac17,11":											return "MacBook Pro (14-inch PROLED XDR, M5 Max)"
+			case "Mac17,12":											return "MacBook Pro (16-inch PROLED XDR, M5 Pro)"
+			case "Mac17,10":											return "MacBook Pro (16-inch PROLED XDR, M5 Max)"
+			case "Mac18,1":												return "MacBook Pro (14-inch, M6)"
+			case "iMac16,1":											return "iMac (21.5-inch, Late 2015)"
+			case "iMac16,2":											return "iMac (Retina 4K, 21.5-inch, Late 2015)"
+			case "iMac17,1":											return "iMac (Retina 5K, 27-inch, Late 2015)"
+			case "iMac18,1":											return "iMac (21.5-inch, 2017)"
+			case "iMac18,2":											return "iMac (Retina 4K, 21.5-inch, 2017)"
+			case "iMac18,3":											return "iMac (Retina 5K, 27-inch, 2017)"
+			case "iMacPro1,1":											return "iMac Pro (2017)"
+			case "iMac19,1":											return "iMac (Retina 5K, 27-inch, 2019)"
+			case "iMac19,2":											return "iMac (Retina 4K, 21.5-inch, 2019)"
+			case "iMac20,1", "iMac20,2":								return "iMac (Retina 5K, 27-inch, 2020)"
+			case "iMac21,1", "iMac21,2":								return "iMac (24-inch, M1, 2021)"
+			case "Mac15,4", "Mac15,5":									return "iMac (24-inch, M3, 2023)"
+			case "Mac16,2", "Mac16,3":									return "iMac (24-inch, M4, 2024)"
+			case "Mac18,2":												return "iMac (24-inch, M6)"
+			case "Macmini7,1":											return "Mac mini (Late 2014)"
+			case "Macmini8,1":											return "Mac mini (2018)"
+			case "Macmini9,1":											return "Mac mini (M1, 2020)"
+			case "Mac14,3":												return "Mac mini (M2, 2023)"
+			case "Mac14,12":											return "Mac mini (M2 Pro, 2023)"
+			case "Mac16,10":											return "Mac mini (M4, 2024)"
+			case "Mac16,11":											return "Mac mini (M4 Pro, 2024)"
+			case "Mac17,16":											return "Mac mini (M5 Pro)"
+			case "Mac18,5":												return "Mac mini (M6)"
+			case "Mac13,1":												return "Mac Studio (M1 Max, 2022)"
+			case "Mac13,2":												return "Mac Studio (M1 Ultra, 2022)"
+			case "Mac14,13":											return "Mac Studio (M2 Max, 2023)"
+			case "Mac14,14":											return "Mac Studio (M2 Ultra, 2023)"
+			case "Mac15,14":											return "Mac Studio (M3 Ultra, 2025)"
+			case "Mac16,9":												return "Mac Studio (M4 Max, 2025)"
+			case "Mac17,14":											return "Mac Studio (M5 Max)"
+			case "Mac17,15":											return "Mac Studio (M5 Ultra)"
+			case "MacPro6,1":											return "Mac Pro (Late 2013)"
+			case "MacPro7,1":											return "Mac Pro (2019)"
+			case "Mac14,8":												return "Mac Pro (2023)"
 			// Simulator
 			case "arm64", "i386", "x86_64":
 				if let simulatorIdentifier = ProcessInfo().environment["SIMULATOR_MODEL_IDENTIFIER"] {
@@ -172,6 +288,8 @@ extension UIDevice {
 			case "Watch7,12":											return "Apple Watch Ultra 3"
 			case "Watch7,13", "Watch7,14", "Watch7,15", "Watch7,16":	return "Apple Watch SE (3rd generation)"
 			case "Watch7,17", "Watch7,18", "Watch7,19", "Watch7,20":	return "Apple Watch Series 11"
+			case "Watch8,1":											return "Apple Watch Ultra 4"
+			case "Watch8,2", "Watch8,3", "Watch8,4", "Watch8,5":		return "Apple Watch Series 12"
 			case "arm64", "i386", "x86_64":
 				if let simulatorIdentifier = ProcessInfo().environment["SIMULATOR_MODEL_IDENTIFIER"] {
 					return "Simulator \(mapToDevice(identifier: simulatorIdentifier))"
@@ -183,6 +301,9 @@ extension UIDevice {
 			switch identifier {
 			case "AppleTV5,3":											return "Apple TV 4"
 			case "AppleTV6,2":											return "Apple TV 4K"
+			case "AppleTV11,1":											return "Apple TV 4K (2nd generation)"
+			case "AppleTV14,1":											return "Apple TV 4K (3rd generation)"
+			case "AppleTV18,1":											return "Apple TV 4K (4th generation)"
 			case "arm64", "i386", "x86_64":
 				if let simulatorIdentifier = ProcessInfo().environment["SIMULATOR_MODEL_IDENTIFIER"] {
 					return "Simulator \(mapToDevice(identifier: simulatorIdentifier))"
@@ -193,6 +314,7 @@ extension UIDevice {
 			#elseif os(visionOS)
 			switch identifier {
 			case "RealityDevice14,1":									return "Apple Vision Pro"
+			case "RealityDevice17,1":									return "Apple Vision Pro (M5)"
 			default:													return identifier
 			}
 			#endif
@@ -200,6 +322,23 @@ extension UIDevice {
 
 		return mapToDevice(identifier: identifier)
 	}()
+
+	/// The model identifier of the Mac the app runs on.
+	private static var macModelIdentifier: String? {
+		#if os(iOS)
+		guard ProcessInfo.processInfo.isMacCatalystApp else { return nil }
+
+		var size = 0
+		guard sysctlbyname("hw.model", nil, &size, nil, 0) == 0, size > 0 else { return nil }
+
+		var model = [UInt8](repeating: 0, count: size)
+		guard sysctlbyname("hw.model", &model, &size, nil, 0) == 0 else { return nil }
+
+		return String(decoding: model.prefix { $0 != 0 }, as: UTF8.self)
+		#else
+		return nil
+		#endif
+	}
 
 	/// The device's operating system name in a common form.
 	///
