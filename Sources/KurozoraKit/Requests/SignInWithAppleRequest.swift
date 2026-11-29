@@ -24,16 +24,21 @@ public struct SignInWithAppleRequest: Sendable {
 	}
 
 	// MARK: - Execution
-	/// Executes the request and returns the decoded response.
+	/// Performs the request.
+	///
+	/// - Returns: A ``SignInWithAppleResult`` describing the outcome of the attempt.
+	/// - Throws: An ``APIError`` if the request fails or the response cannot be interpreted.
 	@MainActor
-	public func response() async throws -> OAuthResponse {
+	public func response() async throws -> SignInWithAppleResult {
 		#if !canImport(UIKit) || os(watchOS)
 		let parameters: [String: Any] = [
-			"token": self.token
+			"token": self.token,
+			"client_supports_2fa": 1
 		]
 		#else
 		let parameters: [String: Any] = [
 			"token": self.token,
+			"client_supports_2fa": 1,
 			"platform": UIDevice.commonSystemName,
 			"platform_version": UIDevice.current.systemVersion,
 			"device_vendor": "Apple",
@@ -41,14 +46,27 @@ public struct SignInWithAppleRequest: Sendable {
 		]
 		#endif
 
-		let request = KKRequest<OAuthResponse>(
+		let request = KKRequest<SignInAttemptResponse>(
 			path: KKEndpoint.Users.siwaSignIn.endpointValue,
 			method: .post,
 			headers: self.context.headers,
 			body: .formURLEncoded(parameters)
 		)
 		let response = try await self.context.client.send(request)
-		self.context.applySignIn(token: response.authenticationToken, user: response.data?.first)
-		return response
+
+		if response.twoFactor == true, let challengeToken = response.challengeToken {
+			return .requiresTwoFactor(challengeToken: challengeToken)
+		}
+
+		if let token = response.authenticationToken {
+			self.context.applySignIn(token: token, user: response.data?.first)
+			return .signedIn(OAuthResponse(data: response.data, authenticationToken: token, action: response.action))
+		}
+
+		throw APIError(
+			message: "The service returned an unexpected sign-in response.",
+			response: nil,
+			request: nil
+		)
 	}
 }

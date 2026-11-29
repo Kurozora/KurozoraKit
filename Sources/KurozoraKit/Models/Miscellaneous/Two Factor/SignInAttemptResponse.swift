@@ -23,6 +23,9 @@ internal struct SignInAttemptResponse: Decodable, Sendable {
 	/// The short-lived challenge token to redeem when two-factor authentication is required.
 	let challengeToken: String?
 
+	/// The next action to follow after signing in with Apple, if any.
+	let action: OAuthAction?
+
 	// MARK: - CodingKeys
 	/// The coding keys used to decode the response from its serialized representation.
 	enum CodingKeys: String, CodingKey {
@@ -30,5 +33,6 @@ internal struct SignInAttemptResponse: Decodable, Sendable {
 		case data
 		case twoFactor = "two_factor"
 		case challengeToken = "challenge_token"
+		case action
 	}
 }

@@ -16,3 +16,12 @@ public enum SignInResult: Sendable {
 	/// The account requires two-factor authentication to complete sign-in.
 	case requiresTwoFactor(challengeToken: String)
 }
+
+/// The outcome of a Sign in with Apple attempt.
+public enum SignInWithAppleResult: Sendable {
+	/// The user has been signed in.
+	case signedIn(OAuthResponse)
+
+	/// The account requires two-factor authentication to complete sign-in.
+	case requiresTwoFactor(challengeToken: String)
+}
