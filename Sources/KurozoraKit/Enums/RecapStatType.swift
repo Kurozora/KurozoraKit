@@ -55,4 +55,7 @@ public enum RecapStatType: Int, Codable, Sendable {
 
 	/// The number of achievements earned.
 	case achievementsEarned = 15
+
+	/// The age that matches the era of titles the user is especially into.
+	case tasteAge = 16
 }
