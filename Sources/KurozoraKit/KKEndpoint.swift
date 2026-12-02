@@ -136,6 +136,9 @@ extension KKEndpoint {
 		/// The endpoint to the people belonging to a character.
 		case people(_ characterIdentity: CharacterIdentity)
 
+		/// The endpoint to the episodes a character appears in.
+		case episodes(_ characterIdentity: CharacterIdentity)
+
 		/// The endpoint to the games belonging to a character.
 		case games(_ characterIdentity: CharacterIdentity)
 
@@ -164,6 +167,8 @@ extension KKEndpoint {
 				return "characters/\(characterIdentity.id)"
 			case .people(let characterIdentity):
 				return "characters/\(characterIdentity.id)/people"
+			case .episodes(let characterIdentity):
+				return "characters/\(characterIdentity.id)/episodes"
 			case .games(let characterIdentity):
 				return "characters/\(characterIdentity.id)/games"
 			case .literatures(let characterIdentity):
@@ -192,6 +197,12 @@ extension KKEndpoint {
 		/// The endpoint to the details of an episode.
 		case details(_ episodeIdentity: EpisodeIdentity)
 
+		/// The endpoint to the cast of an episode.
+		case cast(_ episodeIdentity: EpisodeIdentity)
+
+		/// The endpoint to the staff of an episode.
+		case staff(_ episodeIdentity: EpisodeIdentity)
+
 		/// The endpoint to the suggestions of an episode.
 		case suggestions(_ episodeIdentity: EpisodeIdentity)
 
@@ -212,6 +223,10 @@ extension KKEndpoint {
 				return "episodes"
 			case .details(let episodeIdentity):
 				return "episodes/\(episodeIdentity.id)"
+			case .cast(let episodeIdentity):
+				return "episodes/\(episodeIdentity.id)/cast"
+			case .staff(let episodeIdentity):
+				return "episodes/\(episodeIdentity.id)/staff"
 			case .suggestions(let episodeIdentity):
 				return "episodes/\(episodeIdentity.id)/suggestions"
 			case .watched(let episodeIdentity):
@@ -263,6 +278,9 @@ extension KKEndpoint {
 		/// The endpoint to the characters belonging to a person.
 		case characters(_ personIdentity: PersonIdentity)
 
+		/// The endpoint to the episodes a person worked on.
+		case episodes(_ personIdentity: PersonIdentity)
+
 		/// The endpoint to the games belonging to a person.
 		case games(_ personIdentity: PersonIdentity)
 
@@ -291,6 +309,8 @@ extension KKEndpoint {
 				return "people/\(personIdentity.id)"
 			case .characters(let personIdentity):
 				return "people/\(personIdentity.id)/characters"
+			case .episodes(let personIdentity):
+				return "people/\(personIdentity.id)/episodes"
 			case .games(let personIdentity):
 				return "people/\(personIdentity.id)/games"
 			case .literatures(let personIdentity):
@@ -540,6 +560,9 @@ extension KKEndpoint {
 		/// The endpoint to the songs belonging to a show.
 		case songs(_ showIdentity: ShowIdentity)
 
+		/// The endpoint to the staff belonging to a show.
+		case staff(_ showIdentity: ShowIdentity)
+
 		/// The endpoint to the studios belonging to a show.
 		case studios(_ showIdentity: ShowIdentity)
 
@@ -586,6 +609,8 @@ extension KKEndpoint {
 				return "anime/\(showIdentity.id)/seasons"
 			case .songs(let showIdentity):
 				return "anime/\(showIdentity.id)/songs"
+			case .staff(let showIdentity):
+				return "anime/\(showIdentity.id)/staff"
 			case .studios(let showIdentity):
 				return "anime/\(showIdentity.id)/studios"
 			case .moreByStudio(let showIdentity):
@@ -667,6 +692,9 @@ extension KKEndpoint {
 		/// The endpoint to the reviews belonging to a literature.
 		case reviews(_ literatureIdentity: LiteratureIdentity)
 
+		/// The endpoint to the staff belonging to a literature.
+		case staff(_ literatureIdentity: LiteratureIdentity)
+
 		/// The endpoint to the studios belonging to a literature.
 		case studios(_ literatureIdentity: LiteratureIdentity)
 
@@ -709,6 +737,8 @@ extension KKEndpoint {
 				return "manga/\(literatureIdentity.id)/related-games"
 			case .reviews(let literatureIdentity):
 				return "manga/\(literatureIdentity.id)/reviews"
+			case .staff(let literatureIdentity):
+				return "manga/\(literatureIdentity.id)/staff"
 			case .studios(let literatureIdentity):
 				return "manga/\(literatureIdentity.id)/studios"
 			case .moreByStudio(let literatureIdentity):
@@ -766,6 +796,9 @@ extension KKEndpoint {
 		/// The endpoint to the reviews belonging to a game.
 		case reviews(_ gameIdentity: GameIdentity)
 
+		/// The endpoint to the staff belonging to a game.
+		case staff(_ gameIdentity: GameIdentity)
+
 		/// The endpoint to the studios belonging to a game.
 		case studios(_ gameIdentity: GameIdentity)
 
@@ -811,6 +844,8 @@ extension KKEndpoint {
 				return "games/\(gameIdentity.id)/related-games"
 			case .reviews(let gameIdentity):
 				return "games/\(gameIdentity.id)/reviews"
+			case .staff(let gameIdentity):
+				return "games/\(gameIdentity.id)/staff"
 			case .studios(let gameIdentity):
 				return "games/\(gameIdentity.id)/studios"
 			case .moreByStudio(let gameIdentity):

@@ -16,6 +16,7 @@ public struct SeasonEpisodesRequest: Sendable {
 	private var _cursor: PageCursor?
 	private var _limit: Int
 	private var _hideFillers: Bool
+	private var _characterIdentity: CharacterIdentity?
 
 	// MARK: - Initializers
 	internal init(context: RequestContext, seasonIdentity: SeasonIdentity) {
@@ -24,6 +25,7 @@ public struct SeasonEpisodesRequest: Sendable {
 		self._cursor = nil
 		self._limit = 25
 		self._hideFillers = false
+		self._characterIdentity = nil
 	}
 
 	// MARK: - Modifiers
@@ -48,13 +50,24 @@ public struct SeasonEpisodesRequest: Sendable {
 		return copy
 	}
 
+	/// Limits the results to the episodes the given character appears in.
+	public func character(_ characterIdentity: CharacterIdentity?) -> Self {
+		var copy = self
+		copy._characterIdentity = characterIdentity
+		return copy
+	}
+
 	// MARK: - Execution
 	/// Executes the request and returns the decoded response.
 	public func response() async throws -> ResourceCollection<EpisodeIdentity> {
-		let parameters: [String: Any] = [
+		var parameters: [String: Any] = [
 			"limit": self._limit,
 			"hide_fillers": self._hideFillers ? 1 : 0
 		]
+
+		if let characterIdentity = self._characterIdentity {
+			parameters["character_id"] = characterIdentity.id.rawValue
+		}
 
 		let request = KKRequest<ResourceCollection<EpisodeIdentity>>(
 			path: self._cursor?.urlString ?? KKEndpoint.Shows.Seasons.episodes(self.seasonIdentity).endpointValue,

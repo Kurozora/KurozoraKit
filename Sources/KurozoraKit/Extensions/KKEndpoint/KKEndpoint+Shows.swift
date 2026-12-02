@@ -19,6 +19,9 @@ extension KKEndpoint.Shows {
 		/// The endpoint to the details of a season.
 		case details(_ seasonIdentity: SeasonIdentity)
 
+		/// The endpoint to the characters cast in a season's episodes.
+		case characters(_ seasonIdentity: SeasonIdentity)
+
 		/// The endpoint to the episodes related to a season.
 		case episodes(_ seasonIdentity: SeasonIdentity)
 
@@ -33,6 +36,8 @@ extension KKEndpoint.Shows {
 				return "seasons"
 			case .details(let seasonIdentity):
 				return "seasons/\(seasonIdentity.id)"
+			case .characters(let seasonIdentity):
+				return "seasons/\(seasonIdentity.id)/characters"
 			case .episodes(let seasonIdentity):
 				return "seasons/\(seasonIdentity.id)/episodes"
 			case .watched(let seasonIdentity):

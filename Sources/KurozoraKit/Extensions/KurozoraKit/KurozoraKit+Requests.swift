@@ -316,6 +316,15 @@ extension KurozoraKit {
 		RelationshipRequest(context: RequestContext(from: self), endpoint: KKEndpoint.Shows.reviews(show).endpointValue)
 	}
 
+	/// Returns a request that fetches the staff of the specified show.
+	///
+	/// - Parameter show: The identity of the show whose staff to fetch.
+	///
+	/// - Returns: A configured relationship request.
+	public func staff(for show: ShowIdentity) -> RelationshipRequest<ResourceCollection<Staff>> {
+		RelationshipRequest(context: RequestContext(from: self), endpoint: KKEndpoint.Shows.staff(show).endpointValue)
+	}
+
 	/// Returns a request that fetches more shows from the same studio as the specified show.
 	///
 	/// - Parameter show: The identity of the show whose studio to use as the source.
@@ -416,6 +425,15 @@ extension KurozoraKit {
 	/// - Returns: A configured relationship request.
 	public func reviews(for game: GameIdentity) -> RelationshipRequest<ResourceCollection<Review>> {
 		RelationshipRequest(context: RequestContext(from: self), endpoint: KKEndpoint.Games.reviews(game).endpointValue)
+	}
+
+	/// Returns a request that fetches the staff of the specified game.
+	///
+	/// - Parameter game: The identity of the game whose staff to fetch.
+	///
+	/// - Returns: A configured relationship request.
+	public func staff(for game: GameIdentity) -> RelationshipRequest<ResourceCollection<Staff>> {
+		RelationshipRequest(context: RequestContext(from: self), endpoint: KKEndpoint.Games.staff(game).endpointValue)
 	}
 
 	/// Returns a request that fetches more games from the same studio as the specified game.
@@ -520,6 +538,15 @@ extension KurozoraKit {
 		RelationshipRequest(context: RequestContext(from: self), endpoint: KKEndpoint.Literatures.reviews(literature).endpointValue)
 	}
 
+	/// Returns a request that fetches the staff of the specified literature.
+	///
+	/// - Parameter literature: The identity of the literature whose staff to fetch.
+	///
+	/// - Returns: A configured relationship request.
+	public func staff(for literature: LiteratureIdentity) -> RelationshipRequest<ResourceCollection<Staff>> {
+		RelationshipRequest(context: RequestContext(from: self), endpoint: KKEndpoint.Literatures.staff(literature).endpointValue)
+	}
+
 	/// Returns a request that fetches more literatures from the same studio
 	/// as the specified literature.
 	///
@@ -549,6 +576,15 @@ extension KurozoraKit {
 	/// - Returns: A configured relationship request.
 	public func shows(for character: CharacterIdentity) -> RelationshipRequest<ResourceCollection<ShowIdentity>> {
 		RelationshipRequest(context: RequestContext(from: self), endpoint: KKEndpoint.Characters.shows(character).endpointValue)
+	}
+
+	/// Returns a request that fetches the episodes the specified character appears in.
+	///
+	/// - Parameter character: The identity of the character.
+	///
+	/// - Returns: A configured relationship request.
+	public func episodes(for character: CharacterIdentity) -> RelationshipRequest<ResourceCollection<EpisodeIdentity>> {
+		RelationshipRequest(context: RequestContext(from: self), endpoint: KKEndpoint.Characters.episodes(character).endpointValue)
 	}
 
 	/// Returns a request that fetches the games associated with the specified character.
@@ -594,6 +630,15 @@ extension KurozoraKit {
 	/// - Returns: A configured relationship request.
 	public func shows(for person: PersonIdentity) -> RelationshipRequest<ResourceCollection<ShowIdentity>> {
 		RelationshipRequest(context: RequestContext(from: self), endpoint: KKEndpoint.People.shows(person).endpointValue)
+	}
+
+	/// Returns a request that fetches the episodes the specified person worked on.
+	///
+	/// - Parameter person: The identity of the person.
+	///
+	/// - Returns: A configured relationship request.
+	public func episodes(for person: PersonIdentity) -> RelationshipRequest<ResourceCollection<EpisodeIdentity>> {
+		RelationshipRequest(context: RequestContext(from: self), endpoint: KKEndpoint.People.episodes(person).endpointValue)
 	}
 
 	/// Returns a request that fetches the games associated with the specified person.
@@ -711,6 +756,24 @@ extension KurozoraKit {
 	/// - Returns: A configured relationship request.
 	public func reviews(for episode: EpisodeIdentity) -> RelationshipRequest<ResourceCollection<Review>> {
 		RelationshipRequest(context: RequestContext(from: self), endpoint: KKEndpoint.Episodes.reviews(episode).endpointValue)
+	}
+
+	/// Returns a request that fetches the cast of the specified episode.
+	///
+	/// - Parameter episode: The identity of the episode.
+	///
+	/// - Returns: A configured relationship request.
+	public func cast(for episode: EpisodeIdentity) -> RelationshipRequest<ResourceCollection<CastIdentity>> {
+		RelationshipRequest(context: RequestContext(from: self), endpoint: KKEndpoint.Episodes.cast(episode).endpointValue)
+	}
+
+	/// Returns a request that fetches the staff of the specified episode.
+	///
+	/// - Parameter episode: The identity of the episode.
+	///
+	/// - Returns: A configured relationship request.
+	public func staff(for episode: EpisodeIdentity) -> RelationshipRequest<ResourceCollection<Staff>> {
+		RelationshipRequest(context: RequestContext(from: self), endpoint: KKEndpoint.Episodes.staff(episode).endpointValue)
 	}
 
 	/// Returns a request that fetches suggestions for the specified episode.
@@ -2147,6 +2210,15 @@ extension KurozoraKit {
 	/// - Returns: A configured ``SeasonEpisodesRequest`` ready to be executed.
 	public func episodes(for seasonIdentity: SeasonIdentity) -> SeasonEpisodesRequest {
 		SeasonEpisodesRequest(context: RequestContext(from: self), seasonIdentity: seasonIdentity)
+	}
+
+	/// Returns a request that fetches the characters cast in a season's episodes.
+	///
+	/// - Parameter seasonIdentity: The identity of the season.
+	///
+	/// - Returns: A configured relationship request.
+	public func characters(for seasonIdentity: SeasonIdentity) -> RelationshipRequest<ResourceCollection<CharacterIdentity>> {
+		RelationshipRequest(context: RequestContext(from: self), endpoint: KKEndpoint.Shows.Seasons.characters(seasonIdentity).endpointValue)
 	}
 }
 
