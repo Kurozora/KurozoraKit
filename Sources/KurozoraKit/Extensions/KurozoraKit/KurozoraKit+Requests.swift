@@ -212,9 +212,18 @@ extension KurozoraKit {
 	///
 	/// - Parameter show: The identity of the show whose cast to fetch.
 	///
+	/// - Returns: A configured ``CastRequest`` ready to be executed.
+	public func cast(for show: ShowIdentity) -> CastRequest {
+		CastRequest(context: RequestContext(from: self), endpoint: KKEndpoint.Shows.cast(show).endpointValue)
+	}
+
+	/// Returns a request that fetches the languages the cast of the specified show is voiced in.
+	///
+	/// - Parameter show: The identity of the show whose cast languages to fetch.
+	///
 	/// - Returns: A configured relationship request.
-	public func cast(for show: ShowIdentity) -> RelationshipRequest<ResourceCollection<CastIdentity>> {
-		RelationshipRequest(context: RequestContext(from: self), endpoint: KKEndpoint.Shows.cast(show).endpointValue)
+	public func castLanguages(for show: ShowIdentity) -> RelationshipRequest<ResourceCollection<Language>> {
+		RelationshipRequest(context: RequestContext(from: self), endpoint: KKEndpoint.Shows.castLanguages(show).endpointValue)
 	}
 
 	/// Returns a request that fetches the languages of the specified show.
@@ -341,9 +350,18 @@ extension KurozoraKit {
 	///
 	/// - Parameter game: The identity of the game whose cast to fetch.
 	///
+	/// - Returns: A configured ``CastRequest`` ready to be executed.
+	public func cast(for game: GameIdentity) -> CastRequest {
+		CastRequest(context: RequestContext(from: self), endpoint: KKEndpoint.Games.cast(game).endpointValue)
+	}
+
+	/// Returns a request that fetches the languages the cast of the specified game is voiced in.
+	///
+	/// - Parameter game: The identity of the game whose cast languages to fetch.
+	///
 	/// - Returns: A configured relationship request.
-	public func cast(for game: GameIdentity) -> RelationshipRequest<ResourceCollection<CastIdentity>> {
-		RelationshipRequest(context: RequestContext(from: self), endpoint: KKEndpoint.Games.cast(game).endpointValue)
+	public func castLanguages(for game: GameIdentity) -> RelationshipRequest<ResourceCollection<Language>> {
+		RelationshipRequest(context: RequestContext(from: self), endpoint: KKEndpoint.Games.castLanguages(game).endpointValue)
 	}
 
 	/// Returns a request that fetches the languages of the specified game.
@@ -762,9 +780,18 @@ extension KurozoraKit {
 	///
 	/// - Parameter episode: The identity of the episode.
 	///
+	/// - Returns: A configured ``CastRequest`` ready to be executed.
+	public func cast(for episode: EpisodeIdentity) -> CastRequest {
+		CastRequest(context: RequestContext(from: self), endpoint: KKEndpoint.Episodes.cast(episode).endpointValue)
+	}
+
+	/// Returns a request that fetches the languages the cast of the specified episode is voiced in.
+	///
+	/// - Parameter episode: The identity of the episode.
+	///
 	/// - Returns: A configured relationship request.
-	public func cast(for episode: EpisodeIdentity) -> RelationshipRequest<ResourceCollection<CastIdentity>> {
-		RelationshipRequest(context: RequestContext(from: self), endpoint: KKEndpoint.Episodes.cast(episode).endpointValue)
+	public func castLanguages(for episode: EpisodeIdentity) -> RelationshipRequest<ResourceCollection<Language>> {
+		RelationshipRequest(context: RequestContext(from: self), endpoint: KKEndpoint.Episodes.castLanguages(episode).endpointValue)
 	}
 
 	/// Returns a request that fetches the staff of the specified episode.

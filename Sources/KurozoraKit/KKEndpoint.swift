@@ -200,6 +200,9 @@ extension KKEndpoint {
 		/// The endpoint to the cast of an episode.
 		case cast(_ episodeIdentity: EpisodeIdentity)
 
+		/// The endpoint to the languages the cast of an episode is voiced in.
+		case castLanguages(_ episodeIdentity: EpisodeIdentity)
+
 		/// The endpoint to the staff of an episode.
 		case staff(_ episodeIdentity: EpisodeIdentity)
 
@@ -225,6 +228,8 @@ extension KKEndpoint {
 				return "episodes/\(episodeIdentity.id)"
 			case .cast(let episodeIdentity):
 				return "episodes/\(episodeIdentity.id)/cast"
+			case .castLanguages(let episodeIdentity):
+				return "episodes/\(episodeIdentity.id)/cast-languages"
 			case .staff(let episodeIdentity):
 				return "episodes/\(episodeIdentity.id)/staff"
 			case .suggestions(let episodeIdentity):
@@ -524,6 +529,9 @@ extension KKEndpoint {
 		/// The endpoint to the cast belonging to a show.
 		case cast(_ showIdentity: ShowIdentity)
 
+		/// The endpoint to the languages the cast of a show is voiced in.
+		case castLanguages(_ showIdentity: ShowIdentity)
+
 		/// The endpoint to the languages belonging to a show.
 		case languages(_ showIdentity: ShowIdentity)
 
@@ -585,6 +593,8 @@ extension KKEndpoint {
 				return "anime/\(showIdentity.id)"
 			case .cast(let showIdentity):
 				return "anime/\(showIdentity.id)/cast"
+			case .castLanguages(let showIdentity):
+				return "anime/\(showIdentity.id)/cast-languages"
 			case .languages(let showIdentity):
 				return "anime/\(showIdentity.id)/languages"
 			case .editorial(let showIdentity):
@@ -766,6 +776,9 @@ extension KKEndpoint {
 		/// The endpoint to the cast belonging to a game.
 		case cast(_ gameIdentity: GameIdentity)
 
+		/// The endpoint to the languages the cast of a game is voiced in.
+		case castLanguages(_ gameIdentity: GameIdentity)
+
 		/// The endpoint to the languages belonging to a game.
 		case languages(_ gameIdentity: GameIdentity)
 
@@ -824,6 +837,8 @@ extension KKEndpoint {
 				return "games/\(gameIdentity.id)"
 			case .cast(let gameIdentity):
 				return "games/\(gameIdentity.id)/cast"
+			case .castLanguages(let gameIdentity):
+				return "games/\(gameIdentity.id)/cast-languages"
 			case .languages(let gameIdentity):
 				return "games/\(gameIdentity.id)/languages"
 			case .editorial(let gameIdentity):
