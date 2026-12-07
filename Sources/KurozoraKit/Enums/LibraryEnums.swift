@@ -9,7 +9,7 @@
 import Foundation
 
 /// The set of available library types.
-public enum LibraryKind: Int, CaseIterable, Sendable {
+public enum LibraryKind: Int, CaseIterable, Codable, Sendable {
 	// MARK: - Cases
 	/// The shows library of the user.
 	case shows = 0
@@ -101,7 +101,7 @@ public enum LibraryStatus: Int, Codable, Sendable {
 }
 
 /// The set of available library sorting types.
-public enum LibrarySortType: Int, CaseIterable, Sendable {
+public enum LibrarySortType: Int, CaseIterable, Codable, Sendable {
 	// MARK: - Cases
 	/// Sorted by no specific type.
 	case none = 0
@@ -181,7 +181,7 @@ public enum LibrarySortType: Int, CaseIterable, Sendable {
 }
 
 /// The set of available library sort option types.
-public enum LibrarySortOption: Int, Sendable {
+public enum LibrarySortOption: Int, Codable, Sendable {
 	// MARK: - Cases
 	/// Sorted by no options.
 	case none = 0

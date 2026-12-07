@@ -1877,6 +1877,50 @@ extension KurozoraKit {
 	}
 }
 
+// MARK: - Library Embeds
+extension KurozoraKit {
+	/// Returns a request that fetches the authenticated user's library embeds.
+	///
+	/// - Returns: A configured ``LibraryEmbedsRequest`` ready to be executed.
+	public func libraryEmbeds() -> LibraryEmbedsRequest {
+		LibraryEmbedsRequest(context: RequestContext(from: self))
+	}
+
+	/// Returns a request that adds a library embed to the authenticated user.
+	///
+	/// - Returns: A configured ``AddLibraryEmbedRequest`` ready to be executed.
+	public func addLibraryEmbed() -> AddLibraryEmbedRequest {
+		AddLibraryEmbedRequest(context: RequestContext(from: self))
+	}
+
+	/// Returns a request that fetches the details of a library embed.
+	///
+	/// - Parameter libraryEmbed: The library embed to fetch.
+	///
+	/// - Returns: A configured ``LibraryEmbedDetailRequest`` ready to be executed.
+	public func libraryEmbedDetail(_ libraryEmbed: LibraryEmbed) -> LibraryEmbedDetailRequest {
+		LibraryEmbedDetailRequest(context: RequestContext(from: self), libraryEmbedID: libraryEmbed.id.rawValue)
+	}
+
+	/// Returns a request that updates the options of a library embed.
+	///
+	/// - Parameter libraryEmbed: The library embed to update.
+	///
+	/// - Returns: A configured ``UpdateLibraryEmbedRequest`` ready to be executed.
+	public func updateLibraryEmbed(_ libraryEmbed: LibraryEmbed) -> UpdateLibraryEmbedRequest {
+		UpdateLibraryEmbedRequest(context: RequestContext(from: self), libraryEmbedID: libraryEmbed.id.rawValue)
+	}
+
+	/// Returns a request that removes a library embed from the authenticated user.
+	///
+	/// - Parameter libraryEmbed: The library embed to remove.
+	///
+	/// - Returns: A configured ``DeleteLibraryEmbedRequest`` ready to be executed.
+	public func deleteLibraryEmbed(_ libraryEmbed: LibraryEmbed) -> DeleteLibraryEmbedRequest {
+		DeleteLibraryEmbedRequest(context: RequestContext(from: self), libraryEmbedID: libraryEmbed.id.rawValue)
+	}
+}
+
 // MARK: - Broadcasting
 extension KurozoraKit {
 	/// Returns a request that signs the authenticated user's private realtime channel for the given socket identifier.

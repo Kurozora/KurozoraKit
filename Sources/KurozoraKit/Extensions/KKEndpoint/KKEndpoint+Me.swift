@@ -178,6 +178,40 @@ extension KKEndpoint.Me {
 	}
 }
 
+// MARK: - Library Embeds
+extension KKEndpoint.Me {
+	/// The set of available Library Embeds API endpoint types.
+	internal enum LibraryEmbeds {
+		// MARK: - Cases
+		/// The endpoint to the authenticated user's library embeds.
+		case index
+
+		/// The endpoint to the details of a library embed.
+		case details(_ libraryEmbedID: String)
+
+		/// The endpoint to update a library embed.
+		case update(_ libraryEmbedID: String)
+
+		/// The endpoint to delete a library embed.
+		case delete(_ libraryEmbedID: String)
+
+		// MARK: - Properties
+		/// The endpoint value of the Library Embeds API type.
+		var endpointValue: String {
+			switch self {
+			case .index:
+				return "me/library/embeds"
+			case .details(let libraryEmbedID):
+				return "me/library/embeds/\(libraryEmbedID)"
+			case .update(let libraryEmbedID):
+				return "me/library/embeds/\(libraryEmbedID)/update"
+			case .delete(let libraryEmbedID):
+				return "me/library/embeds/\(libraryEmbedID)/delete"
+			}
+		}
+	}
+}
+
 // MARK: - Notifications
 extension KKEndpoint.Me {
 	/// The set of available Notifications API endpoint types.
