@@ -17,5 +17,8 @@ extension User {
 
 		/// The active moderation timeout in effect against the user.
 		public let timeout: ResourceCollection<UserTimeout>?
+
+		/// The parent who manages the user's account.
+		public let parent: ResourceCollection<User>?
 	}
 }

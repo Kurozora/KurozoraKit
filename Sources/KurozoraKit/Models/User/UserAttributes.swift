@@ -103,6 +103,12 @@ public extension User {
 		/// Included only for the currently signed in user.
 		public var preferredTimezone: String?
 
+		/// The style the user rates and reviews media with.
+		public var ratingStyle: RatingStyle?
+
+		/// Whether the user has verified their email address.
+		public let emailIsVerified: Bool?
+
 		/// Whether the user can change their username.
 		///
 		/// Included only for the currently signed in user.

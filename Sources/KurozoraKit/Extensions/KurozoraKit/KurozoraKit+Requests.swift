@@ -1629,6 +1629,82 @@ extension KurozoraKit {
 	}
 }
 
+// MARK: - Family
+extension KurozoraKit {
+	/// Returns a request that fetches the authenticated user's child accounts.
+	///
+	/// - Returns: A configured ``FamilyRequest`` ready to be executed.
+	public func family() -> FamilyRequest {
+		FamilyRequest(context: RequestContext(from: self))
+	}
+
+	#if canImport(UIKit)
+	/// Returns a request that creates a child account in the authenticated user's family.
+	///
+	/// - Parameters:
+	///    - username: The username for the child account.
+	///    - emailAddress: The email address for the child account.
+	///    - password: The password for the child account.
+	///    - profileImage: An optional profile image for the child account.
+	///
+	/// - Returns: A configured ``CreateChildAccountRequest`` ready to be executed.
+	public func createChildAccount(username: String, emailAddress: String, password: String, profileImage: UIImage? = nil) -> CreateChildAccountRequest {
+		CreateChildAccountRequest(context: RequestContext(from: self), username: username, emailAddress: emailAddress, password: password, profileImage: profileImage)
+	}
+	#endif
+
+	/// Returns a request that invites an account to the authenticated user's family.
+	///
+	/// - Parameter emailAddress: The email address of the account to invite.
+	///
+	/// - Returns: A configured ``InviteToFamilyRequest`` ready to be executed.
+	public func inviteToFamily(emailAddress: String) -> InviteToFamilyRequest {
+		InviteToFamilyRequest(context: RequestContext(from: self), emailAddress: emailAddress)
+	}
+
+	/// Returns a request that updates the preferences of a child account.
+	///
+	/// - Parameter userIdentity: The child account to update.
+	///
+	/// - Returns: A configured ``UpdateChildAccountRequest`` ready to be executed.
+	public func updateChildAccount(_ userIdentity: UserIdentity) -> UpdateChildAccountRequest {
+		UpdateChildAccountRequest(context: RequestContext(from: self), userIdentity: userIdentity)
+	}
+
+	/// Returns a request that disconnects a child account from the authenticated user's family.
+	///
+	/// - Parameters:
+	///   - userIdentity: The child account to disconnect.
+	///   - password: The user's password.
+	///
+	/// - Returns: A configured ``DisconnectChildAccountRequest`` ready to be executed.
+	public func disconnectChildAccount(_ userIdentity: UserIdentity, password: String) -> DisconnectChildAccountRequest {
+		DisconnectChildAccountRequest(context: RequestContext(from: self), userIdentity: userIdentity, credential: .password(password))
+	}
+
+	/// Returns a request that disconnects a child account from the authenticated user's family.
+	///
+	/// - Parameters:
+	///   - userIdentity: The child account to disconnect.
+	///   - token: The identity token returned by Sign in with Apple.
+	///
+	/// - Returns: A configured ``DisconnectChildAccountRequest`` ready to be executed.
+	public func disconnectChildAccount(_ userIdentity: UserIdentity, withAppleIDToken token: String) -> DisconnectChildAccountRequest {
+		DisconnectChildAccountRequest(context: RequestContext(from: self), userIdentity: userIdentity, credential: .appleIDToken(token))
+	}
+
+	/// Returns a request that disconnects a child account from the authenticated user's family.
+	///
+	/// - Parameters:
+	///   - userIdentity: The child account to disconnect.
+	///   - passkey: The passkey assertion encoded as WebAuthn JSON.
+	///
+	/// - Returns: A configured ``DisconnectChildAccountRequest`` ready to be executed.
+	public func disconnectChildAccount(_ userIdentity: UserIdentity, withPasskey passkey: String) -> DisconnectChildAccountRequest {
+		DisconnectChildAccountRequest(context: RequestContext(from: self), userIdentity: userIdentity, credential: .passkey(passkey))
+	}
+}
+
 // MARK: - Sessions & Access Tokens
 extension KurozoraKit {
 	/// Returns a request that fetches the authenticated user's access tokens.

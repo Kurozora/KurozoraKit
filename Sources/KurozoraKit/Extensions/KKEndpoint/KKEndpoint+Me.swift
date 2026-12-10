@@ -86,6 +86,40 @@ extension KKEndpoint.Me {
 	}
 }
 
+// MARK: - Family
+extension KKEndpoint.Me {
+	/// The set of available Family API endpoint types.
+	internal enum Family {
+		// MARK: - Cases
+		/// The endpoint to the authenticated user's child accounts.
+		case index
+
+		/// The endpoint to invite an account to the authenticated user's family.
+		case invite
+
+		/// The endpoint to update a child account.
+		case update(_ userIdentity: UserIdentity)
+
+		/// The endpoint to disconnect a child account.
+		case disconnect(_ userIdentity: UserIdentity)
+
+		// MARK: - Properties
+		/// The endpoint value of the Family API type.
+		var endpointValue: String {
+			switch self {
+			case .index:
+				return "me/family"
+			case .invite:
+				return "me/family/invite"
+			case .update(let userIdentity):
+				return "me/family/\(userIdentity.id)/update"
+			case .disconnect(let userIdentity):
+				return "me/family/\(userIdentity.id)/disconnect"
+			}
+		}
+	}
+}
+
 // MARK: - Favorites
 extension KKEndpoint.Me {
 	/// The set of available Favorites API endpoint types.
