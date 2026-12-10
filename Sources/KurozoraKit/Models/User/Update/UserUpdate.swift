@@ -14,6 +14,9 @@ public struct UserUpdate: Codable, Sendable {
 	/// The username of the user.
 	public var username: String
 
+	/// The email address the user is changing to.
+	public var pendingEmail: String?
+
 	/// The nickname of the user.
 	public var nickname: String
 

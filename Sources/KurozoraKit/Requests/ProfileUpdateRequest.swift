@@ -12,6 +12,9 @@ public struct ProfileUpdateRequest: Sendable {
 	/// The username of the user.
 	public let username: String?
 
+	/// The email address the user is changing to.
+	public let email: String?
+
 	/// The nickname of the user.
 	public let nickname: String?
 
@@ -38,6 +41,7 @@ public struct ProfileUpdateRequest: Sendable {
 	///
 	/// - Parameters:
 	///    - username: The new username of the user.
+	///    - email: The email address the user is changing to.
 	///    - nickname: The new nickname of the user.
 	///    - biography: The new biography of the user.
 	///    - profileImageRequest: The type of image request.
@@ -45,8 +49,9 @@ public struct ProfileUpdateRequest: Sendable {
 	///    - preferredLanguage: The new preferred language.
 	///    - preferredTVRating: The new preferred TV rating.
 	///    - preferredTimezone: The new preferred timezone.
-	public init(username: String?, nickname: String?, biography: String?, profileImageRequest: ProfileUpdateImageRequest?, bannerImageRequest: ProfileUpdateImageRequest?, preferredLanguage: String?, preferredTVRating: Int?, preferredTimezone: String?) {
+	public init(username: String?, email: String? = nil, nickname: String?, biography: String?, profileImageRequest: ProfileUpdateImageRequest?, bannerImageRequest: ProfileUpdateImageRequest?, preferredLanguage: String?, preferredTVRating: Int?, preferredTimezone: String?) {
 		self.username = username
+		self.email = email
 		self.nickname = nickname
 		self.biography = biography
 		self.profileImageRequest = profileImageRequest

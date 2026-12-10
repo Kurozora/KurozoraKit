@@ -109,6 +109,9 @@ public extension User {
 		/// Whether the user has verified their email address.
 		public let emailIsVerified: Bool?
 
+		/// The email address the user is changing to.
+		public var pendingEmail: String?
+
 		/// Whether the user can change their username.
 		///
 		/// Included only for the currently signed in user.

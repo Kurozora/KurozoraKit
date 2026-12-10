@@ -32,6 +32,9 @@ public struct UpdateProfileRequest: Sendable {
 		if let username = self.update.username {
 			parameters["username"] = username
 		}
+		if let email = self.update.email {
+			parameters["email"] = email
+		}
 		if let nickname = self.update.nickname {
 			parameters["nickname"] = nickname
 		}
