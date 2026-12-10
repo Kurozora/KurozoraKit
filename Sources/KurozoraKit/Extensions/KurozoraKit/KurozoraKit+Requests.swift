@@ -1629,6 +1629,16 @@ extension KurozoraKit {
 	}
 }
 
+// MARK: - Email Verification
+extension KurozoraKit {
+	/// Returns a request that sends a new email verification link to the authenticated user.
+	///
+	/// - Returns: A configured ``SendEmailVerificationRequest`` ready to be executed.
+	public func sendEmailVerification() -> SendEmailVerificationRequest {
+		SendEmailVerificationRequest(context: RequestContext(from: self))
+	}
+}
+
 // MARK: - Family
 extension KurozoraKit {
 	/// Returns a request that fetches the authenticated user's child accounts.

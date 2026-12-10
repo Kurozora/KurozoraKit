@@ -86,6 +86,25 @@ extension KKEndpoint.Me {
 	}
 }
 
+// MARK: - Email
+extension KKEndpoint.Me {
+	/// The set of available Email API endpoint types.
+	internal enum Email {
+		// MARK: - Cases
+		/// The endpoint to send a new email verification link.
+		case verificationNotification
+
+		// MARK: - Properties
+		/// The endpoint value of the Email API type.
+		var endpointValue: String {
+			switch self {
+			case .verificationNotification:
+				return "me/email/verification-notification"
+			}
+		}
+	}
+}
+
 // MARK: - Family
 extension KKEndpoint.Me {
 	/// The set of available Family API endpoint types.
