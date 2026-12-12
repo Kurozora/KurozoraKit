@@ -15,6 +15,7 @@ public struct EpisodeViewingsRequest: Sendable {
 	private let episodeIDs: [KurozoraItemID]
 	private var _cursor: PageCursor?
 	private var _limit: Int
+	private var _datePrecision: ViewingDatePrecision?
 
 	// MARK: - Initializers
 	internal init(context: RequestContext, episodeIDs: [KurozoraItemID]) {
@@ -22,6 +23,7 @@ public struct EpisodeViewingsRequest: Sendable {
 		self.episodeIDs = episodeIDs
 		self._cursor = nil
 		self._limit = 25
+		self._datePrecision = nil
 	}
 
 	// MARK: - Modifiers
@@ -39,12 +41,22 @@ public struct EpisodeViewingsRequest: Sendable {
 		return copy
 	}
 
+	/// Limits the viewings to those with the given date precision.
+	public func datePrecision(_ datePrecision: ViewingDatePrecision?) -> Self {
+		var copy = self
+		copy._datePrecision = datePrecision
+		return copy
+	}
+
 	// MARK: - Execution
 	/// Executes the request and returns the decoded response.
 	public func response() async throws -> ResourceCollection<EpisodeViewing> {
 		var parameters: [String: Any] = ["limit": self._limit]
 		if !self.episodeIDs.isEmpty {
 			parameters["model_ids"] = self.episodeIDs.map { $0.rawValue }.joined(separator: ",")
+		}
+		if let datePrecision = self._datePrecision {
+			parameters["date_precision"] = datePrecision.rawValue
 		}
 
 		let request = KKRequest<ResourceCollection<EpisodeViewing>>(

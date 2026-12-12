@@ -15,6 +15,9 @@ extension EpisodeViewing {
 		/// The date the episode was watched.
 		public let watchedAt: Date?
 
+		/// The date a viewing without a known date was logged.
+		public let loggedAt: Date?
+
 		/// The precision of the viewing's date.
 		public let datePrecision: ViewingDatePrecision
 

@@ -1627,6 +1627,15 @@ extension KurozoraKit {
 	public func upNextEpisodes(for showIdentity: ShowIdentity? = nil) -> UpNextEpisodesRequest {
 		UpNextEpisodesRequest(context: RequestContext(from: self), showIdentity: showIdentity)
 	}
+
+	/// Returns a request that fetches the authenticated user's recently watched episodes.
+	///
+	/// - Parameter showIdentity: An optional show to scope the watched list to.
+	///
+	/// - Returns: A configured ``WatchedEpisodesRequest`` ready to be executed.
+	public func watchedEpisodes(for showIdentity: ShowIdentity? = nil) -> WatchedEpisodesRequest {
+		WatchedEpisodesRequest(context: RequestContext(from: self), showIdentity: showIdentity)
+	}
 }
 
 // MARK: - Email Verification
