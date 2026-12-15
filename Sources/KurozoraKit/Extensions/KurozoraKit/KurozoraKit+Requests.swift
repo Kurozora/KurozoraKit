@@ -2088,6 +2088,13 @@ extension KurozoraKit {
 		UserIndexRequest(context: RequestContext(from: self))
 	}
 
+	/// Returns a request that fetches the users ranked by reputation.
+	///
+	/// - Returns: A configured ``ReputationLeaderboardRequest`` ready to be executed.
+	public func reputationLeaderboard() -> ReputationLeaderboardRequest {
+		ReputationLeaderboardRequest(context: RequestContext(from: self))
+	}
+
 	/// Returns a request that fetches a user's followers or following list.
 	///
 	/// - Parameters:

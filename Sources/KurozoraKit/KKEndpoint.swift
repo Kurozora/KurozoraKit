@@ -515,6 +515,25 @@ extension KKEndpoint {
 	}
 }
 
+// MARK: - Leaderboards
+extension KKEndpoint {
+	/// The set of available Leaderboards API endpoints types.
+	internal enum Leaderboards {
+		// MARK: - Cases
+		/// The endpoint to the users ranked by reputation.
+		case reputation
+
+		// MARK: - Properties
+		/// The endpoint value of the Leaderboards API type.
+		var endpointValue: String {
+			switch self {
+			case .reputation:
+				return "leaderboards/reputation"
+			}
+		}
+	}
+}
+
 // MARK: - Shows
 extension KKEndpoint {
 	/// The set of available Shows API endpoints types.

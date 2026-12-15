@@ -122,6 +122,9 @@ public extension User {
 		/// Included only for the currently signed in user.
 		public let role: UserRole?
 
+		/// The user's place on the reputation leaderboard.
+		public let reputationRank: Int?
+
 		/// Whether the user is blocked by the current user.
 		fileprivate var isBlocked: Bool?
 
