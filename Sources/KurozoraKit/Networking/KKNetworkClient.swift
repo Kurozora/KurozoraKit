@@ -50,19 +50,21 @@ internal struct KKNetworkClient: Sendable {
 	// MARK: - Send
 	/// Executes the given request and decodes its response.
 	///
-	/// - Parameter request: The request descriptor.
+	/// - Parameters:
+	///    - request: The request descriptor.
+	///    - onUploadProgress: A closure invoked on the main actor with values in `0...1` as the request body is sent.
 	///
 	/// - Returns: A decoded value of type `Response`.
 	///
 	/// - Throws: ``APIError`` on any server, transport, or decoding failure.
-	func send<Response: Decodable & Sendable>(_ request: KKRequest<Response>) async throws -> Response {
+	func send<Response: Decodable & Sendable>(_ request: KKRequest<Response>, onUploadProgress: (@MainActor @Sendable (Double) -> Void)? = nil) async throws -> Response {
 		let urlRequest = try self.buildURLRequest(from: request)
 		self.logger.logRequest(urlRequest)
 
 		let data: Data
 		let response: URLResponse
 		do {
-			(data, response) = try await self.fetchData(for: urlRequest)
+			(data, response) = try await self.fetchData(for: urlRequest, delegate: onUploadProgress.map { ProgressUploadDelegate(onProgress: $0) })
 		} catch {
 			self.logger.logError(error, request: urlRequest)
 			throw APIError(transport: error, request: urlRequest)
@@ -292,13 +294,15 @@ internal struct KKNetworkClient: Sendable {
 	// MARK: - Data fetching
 	/// Performs `urlRequest` and returns its response body and metadata.
 	///
-	/// - Parameter urlRequest: The request to perform.
+	/// - Parameters:
+	///    - urlRequest: The request to perform.
+	///    - delegate: The delegate of the task.
 	///
 	/// - Returns: The response body and its `URLResponse`.
 	///
 	/// - Throws: Any error reported by the underlying `URLSessionDataTask`,
 	///   or `URLError(.badServerResponse)` if neither data nor an error is delivered.
-	private func fetchData(for urlRequest: URLRequest) async throws -> (Data, URLResponse) {
+	private func fetchData(for urlRequest: URLRequest, delegate: URLSessionTaskDelegate? = nil) async throws -> (Data, URLResponse) {
 		let taskHandle = URLSessionTaskHandle()
 
 		return try await withTaskCancellationHandler {
@@ -312,6 +316,7 @@ internal struct KKNetworkClient: Sendable {
 						continuation.resume(throwing: URLError(.badServerResponse))
 					}
 				}
+				task.delegate = delegate
 
 				if taskHandle.adopt(task) {
 					task.resume()
@@ -380,6 +385,28 @@ private final class URLSessionTaskHandle: @unchecked Sendable {
 		self.isCancelled = true
 		self.lock.unlock()
 		task?.cancel()
+	}
+}
+
+// MARK: - ProgressUploadDelegate
+/// A `URLSessionTaskDelegate` that forwards the progress of a request body on the main actor.
+private final class ProgressUploadDelegate: NSObject, URLSessionTaskDelegate, Sendable {
+	// MARK: - Properties
+	private let onProgress: @MainActor @Sendable (Double) -> Void
+
+	// MARK: - Initializers
+	init(onProgress: @escaping @MainActor @Sendable (Double) -> Void) {
+		self.onProgress = onProgress
+	}
+
+	// MARK: - URLSessionTaskDelegate
+	func urlSession(_ session: URLSession, task: URLSessionTask, didSendBodyData bytesSent: Int64, totalBytesSent: Int64, totalBytesExpectedToSend: Int64) {
+		guard totalBytesExpectedToSend > 0 else { return }
+		let fraction = Double(totalBytesSent) / Double(totalBytesExpectedToSend)
+
+		Task { @MainActor [onProgress] in
+			onProgress(fraction)
+		}
 	}
 }
 

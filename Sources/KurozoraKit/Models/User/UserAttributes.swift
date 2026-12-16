@@ -122,6 +122,21 @@ public extension User {
 		/// Included only for the currently signed in user.
 		public let role: UserRole?
 
+		/// Whether the user can suggest changes to the catalog.
+		public let canContribute: Bool?
+
+		/// Whether the user can review other people's changes to the catalog.
+		public let canReviewContributions: Bool?
+
+		/// Whether the user can use the catalog's staff tools.
+		public let canEditCatalog: Bool?
+
+		/// Whether the user can delete, restore and merge entries.
+		public let canAdminister: Bool?
+
+		/// Whether the user has had a change to the catalog accepted.
+		public let isContributor: Bool?
+
 		/// The user's place on the reputation leaderboard.
 		public let reputationRank: Int?
 

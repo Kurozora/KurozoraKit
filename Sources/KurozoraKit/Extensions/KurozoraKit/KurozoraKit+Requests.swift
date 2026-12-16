@@ -2985,3 +2985,529 @@ extension KurozoraKit {
 		TrailersRequest(context: RequestContext(from: self), endpoint: KKEndpoint.Games.trailers.endpointValue, sort: sort)
 	}
 }
+
+// MARK: - Contributions
+extension KurozoraKit {
+	/// Returns a request that fetches the fields people can edit on an entry.
+	///
+	/// - Parameters:
+	///    - kind: The kind of the entry.
+	///    - entryID: The identifier of the entry.
+	///
+	/// - Returns: A configured ``EditableFieldsRequest`` ready to be executed.
+	public func editableFields(of kind: ContributionEntryKind, entryID: String) -> EditableFieldsRequest {
+		EditableFieldsRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.edit(kind, entryID).endpointValue)
+	}
+
+	/// Returns a request that fetches the fields of a new entry.
+	///
+	/// - Parameter kind: The kind of the new entry.
+	///
+	/// - Returns: A configured ``EditableFieldsRequest`` ready to be executed.
+	public func newEntryFields(of kind: ContributionEntryKind) -> EditableFieldsRequest {
+		EditableFieldsRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.newEntry(kind).endpointValue)
+	}
+
+	/// Returns a request that fetches the fields of a new season of a show.
+	///
+	/// - Parameter showID: The identifier of the show.
+	///
+	/// - Returns: A configured ``EditableFieldsRequest`` ready to be executed.
+	public func newSeasonFields(showID: String) -> EditableFieldsRequest {
+		EditableFieldsRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.newSeason(showID).endpointValue)
+	}
+
+	/// Returns a request that fetches the fields of a new episode of a season.
+	///
+	/// - Parameter seasonID: The identifier of the season.
+	///
+	/// - Returns: A configured ``EditableFieldsRequest`` ready to be executed.
+	public func newEpisodeFields(seasonID: String) -> EditableFieldsRequest {
+		EditableFieldsRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.newEpisode(seasonID).endpointValue)
+	}
+
+	/// Returns a request that submits changes to an entry.
+	///
+	/// - Parameters:
+	///    - kind: The kind of the entry.
+	///    - entryID: The identifier of the entry.
+	///    - values: The new value of each changed field.
+	///    - seenValues: The value of each changed field when the form opened.
+	///
+	/// - Returns: A configured ``SubmitEditRequest`` ready to be executed.
+	public func submitEdit(of kind: ContributionEntryKind, entryID: String, values: [String: ContributionValue], seenValues: [String: ContributionValue]) -> SubmitEditRequest {
+		SubmitEditRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.edit(kind, entryID).endpointValue, values: values, seenValues: seenValues)
+	}
+
+	/// Returns a request that suggests a new entry.
+	///
+	/// - Parameters:
+	///    - kind: The kind of the new entry.
+	///    - values: The value of each filled in field.
+	///
+	/// - Returns: A configured ``SubmitEditRequest`` ready to be executed.
+	public func submitNewEntry(of kind: ContributionEntryKind, values: [String: ContributionValue]) -> SubmitEditRequest {
+		SubmitEditRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.newEntry(kind).endpointValue, values: values, seenValues: nil)
+	}
+
+	/// Returns a request that suggests a new season of a show.
+	///
+	/// - Parameters:
+	///    - showID: The identifier of the show.
+	///    - values: The value of each filled in field.
+	///
+	/// - Returns: A configured ``SubmitEditRequest`` ready to be executed.
+	public func submitNewSeason(showID: String, values: [String: ContributionValue]) -> SubmitEditRequest {
+		SubmitEditRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.createSeason(showID).endpointValue, values: values, seenValues: nil)
+	}
+
+	/// Returns a request that suggests a new episode of a season.
+	///
+	/// - Parameters:
+	///    - seasonID: The identifier of the season.
+	///    - values: The value of each filled in field.
+	///
+	/// - Returns: A configured ``SubmitEditRequest`` ready to be executed.
+	public func submitNewEpisode(seasonID: String, values: [String: ContributionValue]) -> SubmitEditRequest {
+		SubmitEditRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.createEpisode(seasonID).endpointValue, values: values, seenValues: nil)
+	}
+
+	/// Returns a request that searches the records a field of an entry can pick.
+	///
+	/// - Parameters:
+	///    - kind: The kind of the entry.
+	///    - entryID: The identifier of the entry.
+	///    - field: The key of the field.
+	///    - column: The key of the row list column.
+	///    - query: The text to search for.
+	///
+	/// - Returns: A configured ``EditableMatchesRequest`` ready to be executed.
+	public func editableMatches(of kind: ContributionEntryKind, entryID: String, field: String, column: String?, query: String) -> EditableMatchesRequest {
+		EditableMatchesRequest(context: RequestContext(from: self), kind: kind, entryID: entryID, field: field, column: column, query: query)
+	}
+
+	/// Returns a request that returns the text of a drafted row of an entry's row list.
+	///
+	/// - Parameters:
+	///    - kind: The kind of the entry.
+	///    - entryID: The identifier of the entry.
+	///    - field: The key of the row list.
+	///    - row: The value of each column of the row.
+	///
+	/// - Returns: A configured ``EditableRowRequest`` ready to be executed.
+	public func editableRow(of kind: ContributionEntryKind, entryID: String, field: String, row: [String: ContributionValue]) -> EditableRowRequest {
+		EditableRowRequest(context: RequestContext(from: self), kind: kind, entryID: entryID, field: field, row: row)
+	}
+
+	/// Returns a request that uploads an image an edit of an entry can add.
+	///
+	/// - Parameters:
+	///    - kind: The kind of the entry.
+	///    - entryID: The identifier of the entry.
+	///    - collection: The collection the image belongs to.
+	///    - imageData: The data of the image.
+	///    - mimeType: The type of the image file.
+	///
+	/// - Returns: A configured ``StageEditImageRequest`` ready to be executed.
+	public func stageEditImage(of kind: ContributionEntryKind, entryID: String, collection: MediaCollection, imageData: Data, mimeType: String) -> StageEditImageRequest {
+		StageEditImageRequest(context: RequestContext(from: self), kind: kind, entryID: entryID, collection: collection, imageData: imageData, mimeType: mimeType)
+	}
+
+	/// Returns a request that deletes an image uploaded for an edit of an entry.
+	///
+	/// - Parameters:
+	///    - kind: The kind of the entry.
+	///    - entryID: The identifier of the entry.
+	///    - uuid: The identifier of the uploaded image.
+	///
+	/// - Returns: A configured ``RemoveStagedEditImageRequest`` ready to be executed.
+	public func removeStagedEditImage(of kind: ContributionEntryKind, entryID: String, uuid: String) -> RemoveStagedEditImageRequest {
+		RemoveStagedEditImageRequest(context: RequestContext(from: self), kind: kind, entryID: entryID, uuid: uuid)
+	}
+
+	/// Returns a request that fetches the authenticated user's contributions.
+	///
+	/// - Returns: A configured ``ContributionListRequest`` ready to be executed.
+	public func myContributions() -> ContributionListRequest {
+		ContributionListRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.myContributions.endpointValue)
+	}
+
+	/// Returns a request that fetches where the authenticated user stands in the contributor tiers.
+	///
+	/// - Returns: A configured ``ContributorProgressRequest`` ready to be executed.
+	public func contributorProgress() -> ContributorProgressRequest {
+		ContributorProgressRequest(context: RequestContext(from: self))
+	}
+
+	/// Returns a request that withdraws a change of the authenticated user while it waits for review.
+	///
+	/// - Parameter changeID: The identifier of the change.
+	///
+	/// - Returns: A configured ``ContributionActionRequest`` ready to be executed.
+	public func withdrawChange(_ changeID: String) -> ContributionActionRequest {
+		ContributionActionRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.withdraw(changeID).endpointValue)
+	}
+
+	/// Returns a request that fetches the changes waiting for community review.
+	///
+	/// - Returns: A configured ``ContributionListRequest`` ready to be executed.
+	public func communityReview() -> ContributionListRequest {
+		ContributionListRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.communityReview.endpointValue)
+	}
+
+	/// Returns a request that votes on a change waiting for community review.
+	///
+	/// - Parameters:
+	///    - changeID: The identifier of the change.
+	///    - isApproved: Whether the vote approves the change.
+	///    - note: The reviewer's note.
+	///
+	/// - Returns: A configured ``ContributionActionRequest`` ready to be executed.
+	public func voteOnChange(_ changeID: String, isApproved: Bool, note: String?) -> ContributionActionRequest {
+		var parameters: [String: KKFormValue] = ["vote": .int(isApproved ? 1 : 0)]
+
+		if let note, !note.isEmpty {
+			parameters["note"] = .string(note)
+		}
+
+		return ContributionActionRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.vote(changeID).endpointValue, parameters: parameters)
+	}
+
+	/// Returns a request that fetches the history of an entry.
+	///
+	/// - Parameters:
+	///    - kind: The kind of the entry.
+	///    - entryID: The identifier of the entry.
+	///
+	/// - Returns: A configured ``ContributionListRequest`` ready to be executed.
+	public func entryHistory(of kind: ContributionEntryKind, entryID: String) -> ContributionListRequest {
+		ContributionListRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.history(kind, entryID).endpointValue)
+	}
+
+	/// Returns a request that sets a field of an entry back to the value a change replaced.
+	///
+	/// - Parameters:
+	///    - kind: The kind of the entry.
+	///    - entryID: The identifier of the entry.
+	///    - changeID: The identifier of the change.
+	///    - note: The reason for the revert.
+	///
+	/// - Returns: A configured ``ContributionActionRequest`` ready to be executed.
+	public func revertChange(of kind: ContributionEntryKind, entryID: String, changeID: String, note: String) -> ContributionActionRequest {
+		ContributionActionRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.revert(kind, entryID, changeID).endpointValue, parameters: ["note": .string(note)])
+	}
+
+	/// Returns a request that fetches the locks on an entry.
+	///
+	/// - Parameters:
+	///    - kind: The kind of the entry.
+	///    - entryID: The identifier of the entry.
+	///
+	/// - Returns: A configured ``ResourceListRequest`` ready to be executed.
+	public func entryLocks(of kind: ContributionEntryKind, entryID: String) -> ResourceListRequest<FieldLock> {
+		ResourceListRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.locks(kind, entryID).endpointValue)
+	}
+
+	/// Returns a request that fetches the fields of an entry a lock can cover.
+	///
+	/// - Parameters:
+	///    - kind: The kind of the entry.
+	///    - entryID: The identifier of the entry.
+	///
+	/// - Returns: A configured ``ResourceListRequest`` ready to be executed.
+	public func lockableFields(of kind: ContributionEntryKind, entryID: String) -> ResourceListRequest<LockableField> {
+		ResourceListRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.lockableFields(kind, entryID).endpointValue)
+	}
+
+	/// Returns a request that locks a field of an entry, or the whole entry.
+	///
+	/// - Parameters:
+	///    - kind: The kind of the entry.
+	///    - entryID: The identifier of the entry.
+	///    - field: The key of the field, empty for the whole entry.
+	///    - isBlockingImporters: Whether the lock keeps importers out.
+	///    - isBlockingContributors: Whether the lock keeps contributors out.
+	///    - reason: The reason for the lock.
+	///
+	/// - Returns: A configured ``ContributionActionRequest`` ready to be executed.
+	public func lockField(of kind: ContributionEntryKind, entryID: String, field: String?, isBlockingImporters: Bool, isBlockingContributors: Bool, reason: String) -> ContributionActionRequest {
+		var parameters: [String: KKFormValue] = [
+			"blocks": .int((isBlockingImporters ? 1 : 0) | (isBlockingContributors ? 2 : 0)),
+			"reason": .string(reason)
+		]
+
+		if let field {
+			parameters["field"] = .string(field)
+		}
+
+		return ContributionActionRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.locks(kind, entryID).endpointValue, parameters: parameters)
+	}
+
+	/// Returns a request that releases a lock on an entry.
+	///
+	/// - Parameters:
+	///    - kind: The kind of the entry.
+	///    - entryID: The identifier of the entry.
+	///    - lockID: The identifier of the lock.
+	///
+	/// - Returns: A configured ``ContributionActionRequest`` ready to be executed.
+	public func releaseLock(of kind: ContributionEntryKind, entryID: String, lockID: String) -> ContributionActionRequest {
+		ContributionActionRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.releaseLock(kind, entryID, lockID).endpointValue)
+	}
+
+	/// Returns a request that fetches the contributions waiting for staff review.
+	///
+	/// - Returns: A configured ``ContributionListRequest`` ready to be executed.
+	public func staffReview() -> ContributionListRequest {
+		ContributionListRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.staffReview.endpointValue)
+	}
+
+	/// Returns a request that approves changes of a contribution.
+	///
+	/// - Parameters:
+	///    - contributionID: The identifier of the contribution.
+	///    - changeIDs: The identifiers of the changes to approve.
+	///
+	/// - Returns: A configured ``ContributionActionRequest`` ready to be executed.
+	public func approveContribution(_ contributionID: String, changeIDs: [Int]) -> ContributionActionRequest {
+		ContributionActionRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.approve(contributionID).endpointValue, parameters: ["changes": .ints(changeIDs)])
+	}
+
+	/// Returns a request that rejects changes of a contribution.
+	///
+	/// - Parameters:
+	///    - contributionID: The identifier of the contribution.
+	///    - changeIDs: The identifiers of the changes to reject.
+	///    - note: The reason for the rejection.
+	///
+	/// - Returns: A configured ``ContributionActionRequest`` ready to be executed.
+	public func rejectContribution(_ contributionID: String, changeIDs: [Int], note: String) -> ContributionActionRequest {
+		ContributionActionRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.reject(contributionID).endpointValue, parameters: ["changes": .ints(changeIDs), "note": .string(note)])
+	}
+
+	/// Returns a request that fetches the values importers found for locked fields.
+	///
+	/// - Returns: A configured ``ResourceListRequest`` ready to be executed.
+	public func suggestions() -> ResourceListRequest<Suggestion> {
+		ResourceListRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.suggestions.endpointValue)
+	}
+
+	/// Returns a request that applies an importer's value.
+	///
+	/// - Parameter suggestionID: The identifier of the suggestion.
+	///
+	/// - Returns: A configured ``ContributionActionRequest`` ready to be executed.
+	public func acceptSuggestion(_ suggestionID: String) -> ContributionActionRequest {
+		ContributionActionRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.acceptSuggestion(suggestionID).endpointValue)
+	}
+
+	/// Returns a request that dismisses an importer's value.
+	///
+	/// - Parameter suggestionID: The identifier of the suggestion.
+	///
+	/// - Returns: A configured ``ContributionActionRequest`` ready to be executed.
+	public func dismissSuggestion(_ suggestionID: String) -> ContributionActionRequest {
+		ContributionActionRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.dismissSuggestion(suggestionID).endpointValue)
+	}
+
+	/// Returns a request that fetches the deleted entries.
+	///
+	/// - Returns: A configured ``ContributionListRequest`` ready to be executed.
+	public func deletedEntries() -> ContributionListRequest {
+		ContributionListRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.deletedEntries.endpointValue)
+	}
+
+	/// Returns a request that deletes an entry after the waiting period.
+	///
+	/// - Parameters:
+	///    - kind: The kind of the entry.
+	///    - entryID: The identifier of the entry.
+	///    - duplicateIDs: The identifiers of the entries the entry duplicates.
+	///    - note: The reason for the deletion.
+	///
+	/// - Returns: A configured ``ContributionActionRequest`` ready to be executed.
+	public func deleteEntry(of kind: ContributionEntryKind, entryID: String, duplicateIDs: [Int], note: String) -> ContributionActionRequest {
+		var parameters: [String: KKFormValue] = ["reason": .int(duplicateIDs.isEmpty ? 2 : 1), "note": .string(note)]
+
+		if !duplicateIDs.isEmpty {
+			parameters["duplicate_of"] = .ints(duplicateIDs)
+		}
+
+		return ContributionActionRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.delete(kind, entryID).endpointValue, parameters: parameters)
+	}
+
+	/// Returns a request that fetches what merging an entry into another would do.
+	///
+	/// - Parameters:
+	///    - kind: The kind of the entry.
+	///    - entryID: The identifier of the merged entry.
+	///    - keeperID: The identifier of the entry that stays.
+	///
+	/// - Returns: A configured ``MergePlanRequest`` ready to be executed.
+	public func mergePlan(of kind: ContributionEntryKind, entryID: String, keeperID: String) -> MergePlanRequest {
+		MergePlanRequest(context: RequestContext(from: self), kind: kind, entryID: entryID, keeperID: keeperID)
+	}
+
+	/// Returns a request that merges an entry into another.
+	///
+	/// - Parameters:
+	///    - kind: The kind of the entry.
+	///    - entryID: The identifier of the merged entry.
+	///    - keeperID: The identifier of the entry that stays.
+	///    - note: The reason for the merge.
+	///
+	/// - Returns: A configured ``ContributionActionRequest`` ready to be executed.
+	public func mergeEntry(of kind: ContributionEntryKind, entryID: String, keeperID: Int, note: String) -> ContributionActionRequest {
+		ContributionActionRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.merge(kind, entryID).endpointValue, parameters: ["keeper_id": .int(keeperID), "note": .string(note)])
+	}
+
+	/// Returns a request that fetches the episode tools of a season with a tool's inputs and preview.
+	///
+	/// - Parameters:
+	///    - seasonID: The identifier of the season.
+	///    - tool: The key of the chosen tool.
+	///    - options: The value of each input of the tool.
+	///
+	/// - Returns: A configured ``EpisodeToolFormRequest`` ready to be executed.
+	public func episodeToolForm(seasonID: String, tool: String, options: [String: String]) -> EpisodeToolFormRequest {
+		EpisodeToolFormRequest(context: RequestContext(from: self), seasonID: seasonID, tool: tool, options: options)
+	}
+
+	/// Returns a request that runs an episode tool on a season.
+	///
+	/// - Parameters:
+	///    - seasonID: The identifier of the season.
+	///    - tool: The key of the tool.
+	///    - options: The value of each input of the tool.
+	///    - note: The reason for the changes.
+	///
+	/// - Returns: A configured ``ContributionActionRequest`` ready to be executed.
+	public func useEpisodeTool(seasonID: String, tool: String, options: [String: String], note: String?) -> ContributionActionRequest {
+		var parameters: [String: KKFormValue] = ["options": .strings(options)]
+
+		if let note, !note.isEmpty {
+			parameters["note"] = .string(note)
+		}
+
+		return ContributionActionRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.episodeTool(seasonID, tool).endpointValue, parameters: parameters)
+	}
+
+	/// Returns a request that fetches what renumbering a season's episodes would change.
+	///
+	/// - Parameters:
+	///    - seasonID: The identifier of the season.
+	///    - isAiredOrder: Whether the episodes are numbered by air date.
+	///    - isNumberingOverall: Whether the overall numbers change too.
+	///
+	/// - Returns: A configured ``EpisodeRenumberingRequest`` ready to be executed.
+	public func episodeRenumbering(seasonID: String, isAiredOrder: Bool, isNumberingOverall: Bool) -> EpisodeRenumberingRequest {
+		EpisodeRenumberingRequest(context: RequestContext(from: self), seasonID: seasonID, isAiredOrder: isAiredOrder, isNumberingOverall: isNumberingOverall)
+	}
+
+	/// Returns a request that renumbers a season's episodes.
+	///
+	/// - Parameters:
+	///    - seasonID: The identifier of the season.
+	///    - isAiredOrder: Whether the episodes are numbered by air date.
+	///    - isNumberingOverall: Whether the overall numbers change too.
+	///    - note: The reason for the renumbering.
+	///
+	/// - Returns: A configured ``ContributionActionRequest`` ready to be executed.
+	public func renumberEpisodes(seasonID: String, isAiredOrder: Bool, isNumberingOverall: Bool, note: String) -> ContributionActionRequest {
+		ContributionActionRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.renumberEpisodes(seasonID).endpointValue, parameters: [
+			"order": .string(isAiredOrder ? "aired" : "number"),
+			"number_overall": .int(isNumberingOverall ? 1 : 0),
+			"note": .string(note)
+		])
+	}
+
+	/// Returns a request that fetches an entry's waiting delete.
+	///
+	/// - Parameters:
+	///    - kind: The kind of the entry.
+	///    - entryID: The identifier of the entry.
+	///
+	/// - Returns: A configured ``ContributionListRequest`` ready to be executed.
+	public func pendingDelete(of kind: ContributionEntryKind, entryID: String) -> ContributionListRequest {
+		ContributionListRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.delete(kind, entryID).endpointValue)
+	}
+
+	/// Returns a request that fetches an entry's waiting merge.
+	///
+	/// - Parameters:
+	///    - kind: The kind of the entry.
+	///    - entryID: The identifier of the entry.
+	///
+	/// - Returns: A configured ``ContributionListRequest`` ready to be executed.
+	public func pendingMerge(of kind: ContributionEntryKind, entryID: String) -> ContributionListRequest {
+		ContributionListRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.merge(kind, entryID).endpointValue)
+	}
+
+	/// Returns a request that withdraws or rejects an entry's waiting delete.
+	///
+	/// - Parameters:
+	///    - kind: The kind of the entry.
+	///    - entryID: The identifier of the entry.
+	///
+	/// - Returns: A configured ``ContributionActionRequest`` ready to be executed.
+	public func cancelDelete(of kind: ContributionEntryKind, entryID: String) -> ContributionActionRequest {
+		ContributionActionRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.cancelDelete(kind, entryID).endpointValue)
+	}
+
+	/// Returns a request that applies an entry's delete that waits for the owner.
+	///
+	/// - Parameters:
+	///    - kind: The kind of the entry.
+	///    - entryID: The identifier of the entry.
+	///
+	/// - Returns: A configured ``ContributionActionRequest`` ready to be executed.
+	public func approveDelete(of kind: ContributionEntryKind, entryID: String) -> ContributionActionRequest {
+		ContributionActionRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.approveDelete(kind, entryID).endpointValue)
+	}
+
+	/// Returns a request that withdraws or rejects an entry's waiting merge.
+	///
+	/// - Parameters:
+	///    - kind: The kind of the entry.
+	///    - entryID: The identifier of the entry.
+	///
+	/// - Returns: A configured ``ContributionActionRequest`` ready to be executed.
+	public func cancelMerge(of kind: ContributionEntryKind, entryID: String) -> ContributionActionRequest {
+		ContributionActionRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.cancelMerge(kind, entryID).endpointValue)
+	}
+
+	/// Returns a request that applies an entry's merge that waits for the owner.
+	///
+	/// - Parameters:
+	///    - kind: The kind of the entry.
+	///    - entryID: The identifier of the entry.
+	///
+	/// - Returns: A configured ``ContributionActionRequest`` ready to be executed.
+	public func approveMerge(of kind: ContributionEntryKind, entryID: String) -> ContributionActionRequest {
+		ContributionActionRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.approveMerge(kind, entryID).endpointValue)
+	}
+
+	/// Returns a request that puts a merged entry back with everything the merge moved.
+	///
+	/// - Parameters:
+	///    - kind: The kind of the entry.
+	///    - entryID: The identifier of the merged entry.
+	///    - note: The reason for the undo.
+	///
+	/// - Returns: A configured ``ContributionActionRequest`` ready to be executed.
+	public func undoMerge(of kind: ContributionEntryKind, entryID: String, note: String) -> ContributionActionRequest {
+		ContributionActionRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.undoMerge(kind, entryID).endpointValue, parameters: ["note": .string(note)])
+	}
+
+	/// Returns a request that restores a deleted entry.
+	///
+	/// - Parameters:
+	///    - kind: The kind of the entry.
+	///    - entryID: The identifier of the entry.
+	///    - note: The reason for the restore.
+	///
+	/// - Returns: A configured ``ContributionActionRequest`` ready to be executed.
+	public func restoreEntry(of kind: ContributionEntryKind, entryID: String, note: String) -> ContributionActionRequest {
+		ContributionActionRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.restore(kind, entryID).endpointValue, parameters: ["note": .string(note)])
+	}
+}

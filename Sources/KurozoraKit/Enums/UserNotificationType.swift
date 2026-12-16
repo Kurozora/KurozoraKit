@@ -61,6 +61,9 @@ public enum UserNotificationType: String, Codable, Sendable {
 	/// Indicates that the notification has a `newDigest` type and thus has the digest style.
 	case newDigest = "NewDigest"
 
+	/// Indicates that a contribution of the user was reviewed.
+	case contributionReviewed = "ContributionReviewed"
+
 	/// Indicates that the notification has no specific type and thus has the default style.
 	case other
 
