@@ -155,6 +155,9 @@ extension EditableField {
 		/// A switch.
 		case `switch`
 
+		/// A color.
+		case color
+
 		/// A menu of choices.
 		case choice
 

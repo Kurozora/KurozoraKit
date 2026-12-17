@@ -142,12 +142,6 @@ public enum ContributionEntryKind: String, Codable, Sendable {
 	/// A theme.
 	case theme = "themes"
 
-	/// A staff role.
-	case staffRole = "staff-roles"
-
-	/// A language.
-	case language = "languages"
-
 	/// A platform.
 	case platform = "platforms"
 
