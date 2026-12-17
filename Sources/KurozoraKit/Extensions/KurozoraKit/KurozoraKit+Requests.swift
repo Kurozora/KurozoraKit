@@ -3255,6 +3255,29 @@ extension KurozoraKit {
 		ContributionActionRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.releaseLock(kind, entryID, lockID).endpointValue)
 	}
 
+	/// Returns a request that fetches the sources an entry can be refreshed from.
+	///
+	/// - Parameters:
+	///    - kind: The kind of the entry.
+	///    - entryID: The identifier of the entry.
+	///
+	/// - Returns: A configured ``ResourceListRequest`` ready to be executed.
+	public func refreshSources(of kind: ContributionEntryKind, entryID: String) -> ResourceListRequest<RefreshSource> {
+		ResourceListRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.refresh(kind, entryID).endpointValue)
+	}
+
+	/// Returns a request that refreshes an entry from sources in the background.
+	///
+	/// - Parameters:
+	///    - kind: The kind of the entry.
+	///    - entryID: The identifier of the entry.
+	///    - sources: The keys of the sources.
+	///
+	/// - Returns: A configured ``ContributionActionRequest`` ready to be executed.
+	public func refreshEntry(of kind: ContributionEntryKind, entryID: String, sources: [String]) -> ContributionActionRequest {
+		ContributionActionRequest(context: RequestContext(from: self), path: KKEndpoint.Contributions.refresh(kind, entryID).endpointValue, parameters: ["sources": .texts(sources)])
+	}
+
 	/// Returns a request that fetches the contributions waiting for staff review.
 	///
 	/// - Returns: A configured ``ContributionListRequest`` ready to be executed.

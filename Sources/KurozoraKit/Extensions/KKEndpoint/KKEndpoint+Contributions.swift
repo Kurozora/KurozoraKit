@@ -43,6 +43,9 @@ extension KKEndpoint {
 		/// The endpoint to release a lock of an entry.
 		case releaseLock(_ kind: ContributionEntryKind, _ entryID: String, _ lockID: String)
 
+		/// The endpoint to refresh an entry from its sources.
+		case refresh(_ kind: ContributionEntryKind, _ entryID: String)
+
 		/// The endpoint to the deletion of an entry.
 		case delete(_ kind: ContributionEntryKind, _ entryID: String)
 
@@ -154,6 +157,8 @@ extension KKEndpoint {
 				return "\(kind.rawValue)/\(entryID)/locks/fields"
 			case .releaseLock(let kind, let entryID, let lockID):
 				return "\(kind.rawValue)/\(entryID)/locks/\(lockID)/release"
+			case .refresh(let kind, let entryID):
+				return "\(kind.rawValue)/\(entryID)/refresh"
 			case .delete(let kind, let entryID):
 				return "\(kind.rawValue)/\(entryID)/delete"
 			case .approveDelete(let kind, let entryID):

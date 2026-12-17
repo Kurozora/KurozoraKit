@@ -23,6 +23,9 @@ public enum KKFormValue: Sendable {
 	/// Text by key.
 	case strings([String: String])
 
+	/// A list of text.
+	case texts([String])
+
 	// MARK: - Properties
 	/// The value as the form encoder takes it.
 	var value: Any {
@@ -35,6 +38,8 @@ public enum KKFormValue: Sendable {
 			return ints
 		case .strings(let strings):
 			return strings
+		case .texts(let texts):
+			return texts
 		}
 	}
 }

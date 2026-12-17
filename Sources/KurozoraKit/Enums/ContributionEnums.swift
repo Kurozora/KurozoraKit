@@ -123,4 +123,37 @@ public enum ContributionEntryKind: String, Codable, Sendable {
 
 	/// A character.
 	case character = "characters"
+
+	/// A studio.
+	case studio = "studios"
+
+	/// A song.
+	case song = "songs"
+
+	/// A franchise.
+	case franchise = "franchises"
+
+	/// A tag.
+	case tag = "tags"
+
+	/// A genre.
+	case genre = "genres"
+
+	/// A theme.
+	case theme = "themes"
+
+	/// A staff role.
+	case staffRole = "staff-roles"
+
+	/// A language.
+	case language = "languages"
+
+	/// A platform.
+	case platform = "platforms"
+
+	/// A player.
+	case player = "players"
+
+	/// A provider.
+	case provider = "providers"
 }
