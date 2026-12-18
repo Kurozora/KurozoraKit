@@ -30,11 +30,29 @@ extension Person {
 		/// The age of the person.
 		public let age: String?
 
-		/// The birthdate of the person.
+		/// The complete birthdate of the person.
 		public let birthdate: Date?
 
-		/// The deceased date of the person.
+		/// The year the person was born.
+		public let birthYear: Int?
+
+		/// The month the person was born.
+		public let birthMonth: Int?
+
+		/// The day of the month the person was born.
+		public let birthDay: Int?
+
+		/// The complete deceased date of the person.
 		public let deceasedDate: Date?
+
+		/// The year the person died.
+		public let deceasedYear: Int?
+
+		/// The month the person died.
+		public let deceasedMonth: Int?
+
+		/// The day of the month the person died.
+		public let deceasedDay: Int?
 
 		/// The biogrpahy of the person.
 		public let about: String?
