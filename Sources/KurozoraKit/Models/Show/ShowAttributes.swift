@@ -19,7 +19,11 @@ extension Show {
 		public let anilistID: Int?
 
 		/// The show's Anime-Planet ID.
-		public let animePlanetID: String?
+		// TODO: Revert to `public let animePlanetID: Int?` once the next forced update ships.
+		@LenientInt public var animePlanetID: Int?
+
+		/// The show's Anime-Planet slug.
+		public let animePlanetSlug: String?
 
 		/// The show's AniSearch ID.
 		public let anisearchID: Int?

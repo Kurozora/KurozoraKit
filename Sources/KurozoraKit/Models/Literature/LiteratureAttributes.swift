@@ -20,9 +20,13 @@ extension Literature {
 		public let anilistID: Int?
 
 		/// The literature's Anime-Planet ID.
-		public let animePlanetID: String?
+		// TODO: Revert to `public let animePlanetID: Int?` once the next forced update ships.
+		@LenientInt public var animePlanetID: Int?
 
-		/// The literature's AnimeSearch ID.
+		/// The literature's Anime-Planet slug.
+		public let animePlanetSlug: String?
+
+		/// The literature's AniSearch ID.
 		public let anisearchID: Int?
 
 		/// The literature's Kitsu ID.
