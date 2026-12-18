@@ -1183,6 +1183,9 @@ extension KKEndpoint {
 		/// The endpoint to view a user's library.
 		case library(_ userIdentity: UserIdentity)
 
+		/// The endpoint to fetch the complete index of a user's library.
+		case libraryIndex(_ userIdentity: UserIdentity)
+
 		/// The endpoint to a user's profile.
 		case profile(_ userIdentity: UserIdentity)
 
@@ -1248,6 +1251,8 @@ extension KKEndpoint {
 				return "users/\(userIdentity.id)/favorites"
 			case .library(let userIdentity):
 				return "users/\(userIdentity.id)/library"
+			case .libraryIndex(let userIdentity):
+				return "users/\(userIdentity.id)/library/index"
 			case .profile(let userIdentity):
 				return "users/\(userIdentity.id)/profile"
 			case .notes(let userIdentity):

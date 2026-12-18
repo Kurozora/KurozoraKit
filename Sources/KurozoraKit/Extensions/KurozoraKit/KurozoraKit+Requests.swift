@@ -2197,6 +2197,17 @@ extension KurozoraKit {
 		UserLibraryRequest(context: RequestContext(from: self), userIdentity: userIdentity, kind: kind, status: status)
 	}
 
+	/// Returns a request that fetches the complete index of a user's library for one kind.
+	///
+	/// - Parameters:
+	///    - userIdentity: The identity of the user.
+	///    - kind: The kind of library to index.
+	///
+	/// - Returns: A configured ``LibraryIndexRequest`` ready to be executed.
+	public func libraryIndex(forUser userIdentity: UserIdentity, kind: LibraryKind) -> LibraryIndexRequest {
+		LibraryIndexRequest(context: RequestContext(from: self), userIdentity: userIdentity, kind: kind)
+	}
+
 	/// Returns a request that fetches the reviews written by the specified user.
 	///
 	/// - Parameter userIdentity: The identity of the user.
