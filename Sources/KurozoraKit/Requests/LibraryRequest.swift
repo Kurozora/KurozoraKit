@@ -70,7 +70,7 @@ public struct LibraryRequest: Sendable {
 		let path = self._cursor?.urlString ?? KKEndpoint.Me.Library.index.endpointValue
 
 		var query: [String: Any] = [
-			"library": self.kind.rawValue,
+			"kind": self.kind.rawValue,
 			"status": self.status.sectionValue,
 			"limit": self._limit,
 		]

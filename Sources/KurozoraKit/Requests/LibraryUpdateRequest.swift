@@ -70,7 +70,7 @@ public struct LibraryUpdateRequest: Sendable {
 
 	private func send(chunk: [KurozoraItemID]) async throws -> LibraryUpdateResponse {
 		var parameters: [String: Any] = [
-			"library": self.kind.rawValue,
+			"kind": self.kind.rawValue,
 			"model_ids": chunk.map { $0.rawValue },
 		]
 		if let rewatchCount = self._rewatchCount {

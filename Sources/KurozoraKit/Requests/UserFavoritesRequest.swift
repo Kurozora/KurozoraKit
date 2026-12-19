@@ -45,7 +45,7 @@ public struct UserFavoritesRequest: Sendable {
 	/// Executes the request and returns the decoded response.
 	public func response() async throws -> FavoriteLibraryResponse {
 		let parameters: [String: Any] = [
-			"library": self.kind.rawValue,
+			"kind": self.kind.rawValue,
 			"limit": self._limit
 		]
 

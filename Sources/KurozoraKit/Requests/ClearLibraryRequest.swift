@@ -26,7 +26,7 @@ public struct ClearLibraryRequest: Sendable {
 	/// Executes the request and returns the decoded response.
 	public func response() async throws -> KKSuccess {
 		var parameters: [String: Any] = [
-			"library": self.kind.rawValue
+			"kind": self.kind.rawValue
 		]
 		parameters.merge(self.credential.parameters) { $1 }
 

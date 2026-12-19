@@ -59,7 +59,7 @@ public struct UserLibraryRequest: Sendable {
 	/// Executes the request and returns the decoded response.
 	public func response() async throws -> LibraryResponse {
 		var query: [String: Any] = [
-			"library": self.kind.rawValue,
+			"kind": self.kind.rawValue,
 			"status": self.status.sectionValue,
 			"limit": self._limit
 		]

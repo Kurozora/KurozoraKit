@@ -51,7 +51,7 @@ public struct LibraryAddRequest: Sendable {
 
 	private func send(chunk: [KurozoraItemID]) async throws -> LibraryUpdateResponse {
 		let parameters: [String: Any] = [
-			"library": self.kind.rawValue,
+			"kind": self.kind.rawValue,
 			"model_ids": chunk.map { $0.rawValue },
 			"status": self.status.rawValue,
 		]
